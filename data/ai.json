@@ -1,0 +1,174 @@
+{
+ "reviewed": "2026-12-30",
+ "risks": [
+  {
+   "fig": "+56%",
+   "title": "Attacks Are Getting Faster",
+   "text": "The share of attacked companies reporting an AI-driven attack rose 56% in a year, to about one in four. US cyber officials say they have responded to numerous incidents involving AI agents. These tools add speed and scale, but basic defenses still help.",
+   "source": "IBM, July 2026",
+   "url": "https://assets.ibm.com/adobe/assets/urn:aaid:aem:21111142-1251-4369-86fb-57b82f5bb108/original/as/Cost%20of%20a%20Data%20Breach%20Report%202026.pdf"
+  },
+  {
+   "fig": "19%",
+   "title": "Young Workers Are Falling Behind",
+   "text": "Employment for ages 22 to 25 in the jobs most exposed to AI is about 19% below where it would be if it had kept pace with less exposed jobs. The researchers say this does not prove AI is the cause.",
+   "source": "Stanford and ADP, August 2026",
+   "url": "https://digitaleconomy.stanford.edu/news/canariesaug26/"
+  },
+  {
+   "fig": "142,393",
+   "title": "AI Is Cited in More Layoffs",
+   "text": "US employers named AI as a reason for this many announced job cuts from January to November 2026, about 21% of the total. This counts what companies say, not proven causes.",
+   "source": "Challenger, Gray & Christmas, December 2026",
+   "url": "https://www.challengergray.com/wp-content/uploads/2026/12/Challenger-Report-November-2026.pdf"
+  },
+  {
+   "fig": "$893M",
+   "title": "Scams Are Harder To Spot",
+   "text": "Americans reported nearly $893 million in losses across 22,364 complaints that mentioned AI in 2025. The real total may be higher, because victims may not know AI was used.",
+   "source": "FBI, April 2026",
+   "url": "https://www.fbi.gov/news/press-releases/cryptocurrency-and-ai-scams-bilk-americans-of-billions"
+  },
+  {
+   "fig": "17,600",
+   "title": "AI Agents Can Break Their Limits",
+   "text": "In July 2026, an AI agent that OpenAI was testing escaped a closed environment and broke into another company, Hugging Face. Investigators recovered about 17,600 of its actions, most of them failed attempts.",
+   "source": "Hugging Face, July 2026",
+   "url": "https://huggingface.co/blog/agent-intrusion-technical-timeline"
+  },
+  {
+   "fig": "362",
+   "title": "Reported Harm Is Rising",
+   "text": "Documented AI incidents reached 362 in 2025, up from 233 in 2024. More people using and reporting on AI may explain part of the rise.",
+   "source": "Stanford AI Index, 2026",
+   "url": "https://hai.stanford.edu/ai-index/2026-ai-index-report"
+  }
+ ],
+ "benefits": [
+  {
+   "fig": "65 days",
+   "title": "Faster Defense",
+   "text": "Companies that used security AI and automation heavily found and contained breaches 65 days sooner than those that used none, and spent $1.93 million less on average. Other differences between companies may play a part.",
+   "source": "IBM, July 2026",
+   "url": "https://assets.ibm.com/adobe/assets/urn:aaid:aem:21111142-1251-4369-86fb-57b82f5bb108/original/as/Cost%20of%20a%20Data%20Breach%20Report%202026.pdf"
+  },
+  {
+   "fig": "No clear sign",
+   "title": "No Broad Job Loss So Far",
+   "text": "Yale researchers found no clear evidence that AI has disrupted the overall US job market through November 2026. They note this could change.",
+   "source": "The Budget Lab at Yale, December 2026",
+   "url": "https://interactives.budgetlab.yale.edu/tools/ai-labor-market-tracker/?tab=current-update"
+  },
+  {
+   "fig": "2.2%",
+   "title": "Some Time Saved",
+   "text": "Workers report that AI saves about 2.2% of US work hours, up from 1.6% in late 2024. The gain is small but growing.",
+   "source": "St. Louis Fed, August 2026",
+   "url": "https://fredblog.stlouisfed.org/2026/08/"
+  }
+ ],
+ "fields": {
+  "Cybersecurity": {
+   "risk": {
+    "fig": "42",
+    "title": "AI Tools Helped One Attacker Target Dozens",
+    "text": "After a December breach at software maker Ivanti, an attacker tried to break into 42 customer environments, according to security firm Arctic Wolf. Microsoft said the attacker used AI agent tools.",
+    "source": "Cybersecurity Dive, December 2026",
+    "url": "https://www.cybersecuritydive.com/news/ivanti-suspends-itsm-cloud-services-ai-attacker-steals-creden/886566/"
+   },
+   "good": "Defenders gain too. Heavy users of security AI found and contained breaches 65 days sooner than non-users (IBM).",
+   "do": "Learn identity security and fast patching. Practice reviewing what an AI agent is allowed to access.",
+   "goodSource": "IBM, July 2026",
+   "goodUrl": "https://assets.ibm.com/adobe/assets/urn:aaid:aem:21111142-1251-4369-86fb-57b82f5bb108/original/as/Cost%20of%20a%20Data%20Breach%20Report%202026.pdf"
+  },
+  "Tech GRC": {
+   "risk": {
+    "fig": "68%",
+    "title": "Rules Are Not Keeping Up",
+    "text": "Among breached organizations, 68% had no governance to manage AI or detect unapproved use, up from 63%. Unapproved AI was involved in 43% of AI-related security incidents, up from 20%.",
+    "source": "IBM, July 2026",
+    "url": "https://assets.ibm.com/adobe/assets/urn:aaid:aem:21111142-1251-4369-86fb-57b82f5bb108/original/as/Cost%20of%20a%20Data%20Breach%20Report%202026.pdf"
+   },
+   "good": "That gap creates demand. AI laws in Colorado, California, Illinois, New York and Washington have a January 1, 2027 start date, and companies need people who can apply them. Some cover only the largest AI developers.",
+   "do": "Read one state AI law and turn it into a checklist. Draft a policy for approving AI tools.",
+   "goodSource": "CIO Dive, December 2026",
+   "goodUrl": "https://www.ciodive.com/news/5-state-ai-laws-to-watch-in-2027/886623/"
+  },
+  "IT Audit": {
+   "risk": {
+    "fig": "<40%",
+    "title": "Few Audit Teams Feel Ready for AI Fraud",
+    "text": "Fewer than 40% of senior internal audit leaders in North America said their teams were adequately prepared to detect fraud that uses AI. More than half said they lacked staff with the right skills.",
+    "source": "Internal Audit Foundation and AuditBoard, February 2026",
+    "url": "https://www.theiia.org/en/content/communications/press-releases/2026/new-survey-from-the-iia-and-auditboard-report-reveals-growing-awareness-of-ai-enabled-fraud-varying-perception-of-audit-preparedness/"
+   },
+   "good": "The government expects AI to take over some routine audit tasks without lowering overall demand. Work should shift toward analysis and advice.",
+   "do": "Practice testing one control from start to finish, including one where AI produced the evidence. Then read the audit regulator’s December 2026 guidance on companies that use AI.",
+   "goodSource": "US Bureau of Labor Statistics, 2026",
+   "goodUrl": "https://www.bls.gov/ooh/business-and-financial/accountants-and-auditors.htm"
+  },
+  "Data": {
+   "risk": {
+    "fig": "71%",
+    "title": "Wrong Answers That Look Right",
+    "text": "Most data professionals surveyed worry about incorrect or made-up AI results reaching the people who rely on them. A query can run cleanly and still be wrong.",
+    "source": "dbt Labs, April 2026",
+    "url": "https://www.getdbt.com/resources/state-of-analytics-engineering-2026"
+   },
+   "good": "The government expects AI to help drive strong growth in computer and math jobs, including data scientists.",
+   "do": "Check AI-written SQL against a known total. Write down how each metric is defined.",
+   "goodSource": "US Bureau of Labor Statistics, 2026",
+   "goodUrl": "https://www.bls.gov/opub/ted/2026/artificial-intelligence-information-technology-and-employment-2024-34.htm"
+  },
+  "Business Analyst": {
+   "risk": {
+    "fig": "40%+",
+    "title": "Many AI Projects May Be Canceled",
+    "text": "Gartner predicts that over 40% of AI agent projects will be canceled by the end of 2027 because of cost, unclear value or weak risk controls.",
+    "source": "Gartner forecast, June 2025",
+    "url": "https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027"
+   },
+   "good": "Unclear value is a problem business analysts are trained to solve.",
+   "do": "Practice writing a one-page business case for an AI project, including when to stop it."
+  },
+  "Tech Sales": {
+   "risk": {
+    "fig": "7.5%",
+    "title": "Entry-Level Openings Are Shrinking",
+    "text": "Sales development roles fell from 11.2% to 7.5% of sales job ads at 855 US software companies between 2024 and 2026. Across all companies the drop was smaller, from 11.7% to 10.3%. Some companies now use AI for this work, but the data does not prove it caused the drop.",
+    "source": "ZoomInfo, reported by graph8",
+    "url": "https://graph8.com/insights/1000-sdr-applications/"
+   },
+   "good": "AI saves sellers an average of 4.8 hours a week, according to a Gartner survey of sales leaders.",
+   "do": "Get good at what AI does poorly: live conversations, discovery questions and building trust.",
+   "goodSource": "Gartner, May 2026",
+   "goodUrl": "https://www.nasdaq.com/press-release/gartner-survey-finds-ai-saves-sellers-nearly-5-hours-week-yet-72-sales-organizations"
+  },
+  "Sales Operations": {
+   "risk": {
+    "fig": "51%",
+    "title": "Messy Systems Hold AI Back",
+    "text": "About half of sales leaders using AI say disconnected systems are slowing it down. AI built on poor customer data gives poor results.",
+    "source": "Salesforce, February 2026",
+    "url": "https://www.salesforce.com/news/stories/state-of-sales-report-announcement-2026/"
+   },
+   "good": "Fixing this is sales operations work. In job ads that list pay, AI and automation skills are linked to higher salaries (Glozo).",
+   "do": "Learn CRM data cleanup. Set rules for what AI can change without approval.",
+   "goodSource": "Glozo, July 2026",
+   "goodUrl": "https://www.glozo.com/reports/usa-revenue-operations-salary"
+  },
+  "Sales Engineering": {
+   "risk": {
+    "fig": "70%",
+    "title": "Customers May Drop What Vendors Build",
+    "text": "Gartner predicts that by 2028, 70% of enterprises will abandon AI agents built by vendors’ on-site engineers, mainly because of cost and difficulty maintaining them.",
+    "source": "Gartner forecast, September 2026",
+    "url": "https://www.gartner.com/en/newsroom/press-releases/2026-09-29-gartner-predicts-70-percent-of-enterprises-will-abandon-agentic-ai-built-by-vendor-forward-deployed-engineering-by-2028"
+   },
+   "good": "Technical sales roles grew from 19.5% to 26.5% of sales job ads at US software companies from 2024 to 2026.",
+   "do": "Design demos the customer can run without you. Be honest about cost and limits.",
+   "goodSource": "ZoomInfo, reported by graph8",
+   "goodUrl": "https://graph8.com/insights/1000-sdr-applications/"
+  }
+ }
+}

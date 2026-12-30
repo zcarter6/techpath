@@ -1,0 +1,153 @@
+{
+ "source": "US Bureau of Labor Statistics, Occupational Outlook Handbook (jobs 2025, projections 2025-35, pay May 2025)",
+ "rows": [
+  {
+   "role": "Data",
+   "title": "Data Scientists",
+   "jobs": 275600,
+   "jobs2035": 371000,
+   "growth": 35,
+   "openings": 24800,
+   "pay": 120230,
+   "url": "https://www.bls.gov/OOH/math/data-scientists.htm",
+   "added": 95400,
+   "low": 67240,
+   "high": 199130,
+   "pay2024": 112590
+  },
+  {
+   "role": "Cybersecurity and Tech GRC",
+   "title": "Information Security Analysts",
+   "jobs": 192900,
+   "jobs2035": 233400,
+   "growth": 21,
+   "openings": 14100,
+   "pay": 129180,
+   "url": "https://www.bls.gov/ooh/computer-and-information-technology/information-security-analysts.htm",
+   "added": 40600,
+   "low": 75090,
+   "high": 199850,
+   "pay2024": 124910
+  },
+  {
+   "role": "IT Audit",
+   "title": "Accountants and Auditors",
+   "jobs": 1595200,
+   "jobs2035": 1674600,
+   "growth": 5,
+   "openings": 115300,
+   "pay": 83680,
+   "url": "https://www.bls.gov/ooh/business-and-financial/accountants-and-auditors.htm",
+   "added": 79400,
+   "low": 56020,
+   "high": 144090,
+   "pay2024": 81680
+  },
+  {
+   "role": "Business Analyst",
+   "title": "Management Analysts",
+   "jobs": 1077100,
+   "jobs2035": 1186300,
+   "growth": 10,
+   "openings": 94100,
+   "pay": 101860,
+   "url": "https://www.bls.gov/ooh/business-and-financial/management-analysts.htm",
+   "added": 109200,
+   "low": 60640,
+   "high": 171640,
+   "pay2024": 101190
+  },
+  {
+   "role": "Systems Analyst",
+   "title": "Computer Systems Analysts",
+   "jobs": 544400,
+   "jobs2035": 587200,
+   "growth": 8,
+   "openings": 32900,
+   "pay": 105850,
+   "url": "https://www.bls.gov/ooh/computer-and-information-technology/computer-systems-analysts.htm",
+   "added": 42900,
+   "low": 67340,
+   "high": 167710,
+   "pay2024": 103790
+  },
+  {
+   "role": "Tech Sales",
+   "title": "Technical and Scientific Sales Reps",
+   "jobs": 292000,
+   "jobs2035": 295500,
+   "growth": 1,
+   "openings": 23600,
+   "pay": 104920,
+   "url": "https://www.bls.gov/ooh/sales/wholesale-and-manufacturing-sales-representatives.htm",
+   "added": 3500,
+   "low": 52600,
+   "high": 200440,
+   "pay2024": 100070
+  },
+  {
+   "role": "Sales Engineering",
+   "title": "Sales Engineers",
+   "jobs": 51600,
+   "jobs2035": 53000,
+   "growth": 3,
+   "openings": 3800,
+   "pay": 124900,
+   "url": "https://www.bls.gov/ooh/sales/sales-engineers.htm",
+   "added": 1400,
+   "low": 73870,
+   "high": 195270,
+   "pay2024": 121520
+  }
+ ],
+ "pay2027": [
+  {
+   "role": "Cybersecurity",
+   "title": "Cybersecurity Analyst",
+   "low": 104750,
+   "pay": 124750,
+   "high": 151500,
+   "url": "https://www.roberthalf.com/us/en/job-details/cybersecurity-analyst"
+  },
+  {
+   "role": "Data",
+   "title": "Data Analyst",
+   "low": 96250,
+   "pay": 118500,
+   "high": 138500,
+   "url": "https://www.roberthalf.com/us/en/insights/landing-job/2026-data-analyst-salary-trends"
+  },
+  {
+   "role": "Business Analyst",
+   "title": "IT Business Analyst",
+   "low": 94000,
+   "pay": 112750,
+   "high": 135250,
+   "url": "https://www.roberthalf.com/us/en/job-details/it-business-analyst"
+  },
+  {
+   "role": "IT Audit",
+   "title": "IT Auditor",
+   "low": 78000,
+   "pay": 94000,
+   "high": 102750,
+   "url": "https://www.roberthalf.com/us/en/job-details/it-auditor"
+  },
+  {
+   "role": "Systems Analyst",
+   "title": "Business Systems Analyst",
+   "low": 71750,
+   "pay": 88000,
+   "high": 100250,
+   "url": "https://www.roberthalf.com/us/en/job-details/business-systems-analyst"
+  },
+  {
+   "role": "Sales Operations",
+   "title": "CRM Business Analyst",
+   "low": 97000,
+   "pay": 117750,
+   "high": 138500,
+   "url": "https://www.roberthalf.com/us/en/job-details/crm-business-analyst"
+  }
+ ]
+}

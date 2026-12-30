@@ -1,0 +1,504 @@
+{
+ "reviewed": "2026-12-30",
+ "roles": {
+  "Business Analyst": [
+   {
+    "id": "ba-case",
+    "title": "AI Business Case With a Stop Point",
+    "why": "Companies want proof that an AI project is worth its cost before they pay for it.",
+    "build": "A two-page business case for one AI tool, with a budget, success measures and a clear point to stop.",
+    "steps": [
+     "Choose a real task, such as sorting support emails.",
+     "Estimate the time it takes now and what an AI tool would cost.",
+     "Set three measures of success and one reason to cancel.",
+     "Ask someone to challenge your numbers, then revise."
+    ],
+    "tools": "Spreadsheet and a document",
+    "time": "6 to 8 hours",
+    "links": [],
+    "words": "cost|invest|budget|\\bROI\\b|cancel|playbook|Gartner|spend|scaling"
+   },
+   {
+    "id": "ba-process",
+    "title": "Before-and-After Process Map",
+    "why": "Teams are redesigning work around AI, and someone has to show what changes for people.",
+    "build": "A process map showing how a task works today and how it would work with AI, including where a person must check it.",
+    "steps": [
+     "Interview two people who do the same task.",
+     "Map each step and mark the delays.",
+     "Redraw it with AI, adding human checks.",
+     "Write a one-page summary of who is affected."
+    ],
+    "tools": "Any free diagram tool",
+    "time": "5 to 7 hours",
+    "links": [],
+    "words": "workforce|productiv|operations|automat|reshap|shaped"
+   },
+   {
+    "id": "ba-change",
+    "title": "Requirements for a System Change",
+    "why": "Mergers and new platforms create steady demand for clear requirements.",
+    "build": "A requirements package with user stories, test cases and a risk list for replacing one system.",
+    "steps": [
+     "Pick a public example of a company changing systems.",
+     "Write ten user stories with clear pass or fail tests.",
+     "List the data that must move and what could go wrong.",
+     "Present it in five minutes."
+    ],
+    "tools": "Document and spreadsheet",
+    "time": "8 to 10 hours",
+    "links": [],
+    "words": "acqui|merger|revamp|moderni|migrat|\\bSAP\\b|\\bERP\\b|platform|technical debt"
+   }
+  ],
+  "Data": [
+   {
+    "id": "data-check",
+    "title": "AI Answer Checker",
+    "why": "Data teams worry about AI results that look right but are wrong.",
+    "build": "A small set of ten questions with known answers, used to test how often an AI tool gets the data right.",
+    "steps": [
+     "Download a public dataset.",
+     "Write ten questions and find the answers yourself with SQL.",
+     "Ask an AI tool the same questions and score it.",
+     "Report the error rate and the types of mistakes."
+    ],
+    "tools": "SQL or Python, any AI tool",
+    "time": "8 to 10 hours",
+    "links": [
+     {
+      "name": "Indeed job postings data",
+      "url": "https://github.com/hiring-lab/job_postings_tracker"
+     }
+    ],
+    "words": "AI.generated|hallucinat|wrong|error|trust|accura|technical debt|uncertain"
+   },
+   {
+    "id": "data-jobs",
+    "title": "Job Market Tracker",
+    "why": "Hiring is shifting quickly, so a clear, current view is useful to employers and to you.",
+    "build": "A dashboard that compares job postings across three fields and explains one finding.",
+    "steps": [
+     "Download the Indeed data.",
+     "Clean it and chart three fields since 2020.",
+     "Add a short written takeaway above each chart.",
+     "Publish it and note the date and source."
+    ],
+    "tools": "Power BI, Tableau Public or Python",
+    "time": "8 to 12 hours",
+    "links": [
+     {
+      "name": "Indeed job postings data",
+      "url": "https://github.com/hiring-lab/job_postings_tracker"
+     }
+    ],
+    "words": "hiring|\\bjobs?\\b|workforce|layoff|unemploy|talent|labor",
+    "signal": "data"
+   },
+   {
+    "id": "data-flaws",
+    "title": "Exploited Flaws Dashboard",
+    "why": "Security teams need analysts who can turn a long list into priorities.",
+    "build": "A dashboard of actively exploited software flaws by vendor, month and due date.",
+    "steps": [
+     "Download the government list as a spreadsheet file.",
+     "Count new flaws by month and by vendor.",
+     "Highlight those linked to ransomware.",
+     "Recommend which three vendors to check first, and why."
+    ],
+    "tools": "Excel, Power BI or Python",
+    "time": "6 to 8 hours",
+    "links": [
+     {
+      "name": "Government data file",
+      "url": "https://github.com/cisagov/kev-data"
+     }
+    ],
+    "words": "exploit|vulnerab|flaw|breach|hack|attack",
+    "signal": "kev"
+   }
+  ],
+  "Cybersecurity": [
+   {
+    "id": "cy-agent",
+    "title": "AI-Assisted Attack Drill",
+    "why": "Attackers now use AI agents to move faster after they steal a login.",
+    "build": "A practice exercise and response checklist for an attacker using stolen logins and AI tools.",
+    "steps": [
+     "Read one recent incident report.",
+     "Match each step to a technique in MITRE ATT&CK.",
+     "Write what you would check in the first hour.",
+     "Run the drill with a friend and fix the gaps."
+    ],
+    "tools": "Document, MITRE ATT&CK",
+    "time": "6 to 8 hours",
+    "links": [
+     {
+      "name": "MITRE ATT&CK",
+      "url": "https://attack.mitre.org/"
+     }
+    ],
+    "words": "agent|AI.enabled|AI threat|stolen|credential|going after"
+   },
+   {
+    "id": "cy-patch",
+    "title": "Patch Priority List",
+    "why": "New flaws are being exploited quickly, so teams must decide what to fix first.",
+    "build": "A ranked patch list for a made-up company, with a reason for each choice.",
+    "steps": [
+     "List 15 software products the company uses.",
+     "Match them against the government list of exploited flaws.",
+     "Rank by exposure, damage and due date.",
+     "Write a half-page update for a manager."
+    ],
+    "tools": "Spreadsheet",
+    "time": "4 to 6 hours",
+    "links": [
+     {
+      "name": "Known exploited flaws",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+     },
+     {
+      "name": "Same list as a data file",
+      "url": "https://github.com/cisagov/kev-data"
+     }
+    ],
+    "words": "exploit|vulnerab|flaw|patch|zero.day|remediation|\\bfix\\b",
+    "signal": "kev",
+    "boost": true
+   },
+   {
+    "id": "cy-cloud",
+    "title": "Cloud Login Review",
+    "why": "Many breaches begin with a stolen password or an over-trusted app.",
+    "build": "A review of login settings for a test account, with before-and-after screenshots.",
+    "steps": [
+     "Create a free test account on one cloud service. Never use a work account.",
+     "Turn on multi-factor login and review app permissions.",
+     "Remove access that isn't needed.",
+     "Write a one-page guide others could follow."
+    ],
+    "tools": "Free cloud account",
+    "time": "5 to 7 hours",
+    "links": [],
+    "words": "cloud|breach|password|login|phish|impersonat|identity|Citrix|Microsoft"
+   }
+  ],
+  "Tech GRC": [
+   {
+    "id": "grc-law",
+    "title": "AI Law Checklist",
+    "why": "New state AI laws are taking effect, and companies need plain-language guidance.",
+    "build": "A checklist that turns one state AI law into tasks, owners and proof.",
+    "steps": [
+     "Choose one law and read the official text.",
+     "List who it covers and what they must do.",
+     "Add an owner and proof for each duty.",
+     "Mark what needs a lawyer to confirm."
+    ],
+    "tools": "Spreadsheet",
+    "time": "6 to 8 hours",
+    "links": [
+     {
+      "name": "Five state AI laws, CIO Dive",
+      "url": "https://www.ciodive.com/news/5-state-ai-laws-to-watch-in-2027/886623/"
+     }
+    ],
+    "words": "\\blaws?\\b|regulat|legislat|compliance|rules?\\b|task force|senator|lawmakers"
+   },
+   {
+    "id": "grc-tool",
+    "title": "AI Tool Approval Process",
+    "why": "Employees often use AI tools their company never approved.",
+    "build": "A one-page policy, a request form and a risk score for approving AI tools.",
+    "steps": [
+     "Write five questions every AI tool must answer.",
+     "Score three real tools using public information.",
+     "Decide to approve, limit or reject each one.",
+     "Map your questions to the NIST playbook."
+    ],
+    "tools": "Document and spreadsheet",
+    "time": "6 to 8 hours",
+    "links": [
+     {
+      "name": "NIST AI playbook",
+      "url": "https://airc.nist.gov/airmf-resources/playbook"
+     },
+     {
+      "name": "OWASP AI risk list",
+      "url": "https://genai.owasp.org/llm-top-10/"
+     }
+    ],
+    "words": "\\bAI\\b.*(risk|policy|governance|agent|privacy)|shadow AI|fingerprint",
+    "signal": "ai"
+   },
+   {
+    "id": "grc-vendor",
+    "title": "Vendor Risk Review",
+    "why": "A breach at one supplier can spread to all of its customers.",
+    "build": "A risk review of one real software vendor, using only public information.",
+    "steps": [
+     "Pick a vendor with a recent public incident.",
+     "Collect its security pages and incident notices.",
+     "Rate it against five parts of the NIST framework.",
+     "Recommend whether to keep, limit or replace it."
+    ],
+    "tools": "Document, NIST framework",
+    "time": "6 to 8 hours",
+    "links": [
+     {
+      "name": "NIST Cybersecurity Framework",
+      "url": "https://www.nist.gov/cyberframework"
+     }
+    ],
+    "words": "vendor|supplier|third.party|supply chain|cloud service|breach|Ivanti|Citrix|customer"
+   }
+  ],
+  "IT Audit": [
+   {
+    "id": "ia-ai",
+    "title": "AI Control Test",
+    "why": "Companies now use AI in financial reporting, and auditors must decide when to trust it.",
+    "build": "A short audit file showing whether an AI tool’s results are reliable enough to use.",
+    "steps": [
+     "Pick one simple task, such as matching 30 made-up invoices to orders.",
+     "Do it by hand first, then have an AI tool do it.",
+     "Compare the results and record every error.",
+     "Write your conclusion, including what a person must still check."
+    ],
+    "tools": "Spreadsheet, any AI tool",
+    "time": "6 to 8 hours",
+    "links": [
+     {
+      "name": "Audit regulator’s AI guidance",
+      "url": "https://pcaobus.org/news-events/news-releases/news-release-detail/pcaob-publishes-staff-guidance-for-auditors-regarding-companies--use-of-super-intelligence-in-financial-reporting"
+     },
+     {
+      "name": "NIST guide to testing controls",
+      "url": "https://csrc.nist.gov/publications/detail/sp/800-53a/rev-5/final"
+     }
+    ],
+    "words": "super.?intelligence|PCAOB|AI agents?\\b|agentic|\\bAI\\b.*(audit|control|rogue|fraud|error|risk)|technical debt",
+    "signal": "ai"
+   },
+   {
+    "id": "ia-access",
+    "title": "User Access Review",
+    "why": "Stolen or leftover logins are a common way into company systems.",
+    "build": "An access review for a made-up company, with written findings a manager could act on.",
+    "steps": [
+     "Create a made-up list of 40 employees and their system access.",
+     "Add problems, such as former staff who still have accounts.",
+     "Test the list and record your evidence.",
+     "Write each finding with the rule, the cause, the effect and a fix."
+    ],
+    "tools": "Spreadsheet",
+    "time": "5 to 7 hours",
+    "links": [
+     {
+      "name": "Free federal IT audit manual",
+      "url": "https://www.gao.gov/fiscam/overview"
+     }
+    ],
+    "words": "credential|login|password|access|identity|impersonat|breach|hack"
+   },
+   {
+    "id": "ia-change",
+    "title": "Software Change Test",
+    "why": "Rushed fixes and AI-written code make it more important to prove changes were approved and tested.",
+    "build": "A test of 25 made-up software changes, with a pass or fail result for each one.",
+    "steps": [
+     "Create a made-up log of 100 software changes.",
+     "Choose 25 at random and explain your method.",
+     "Check each for approval, testing and separate reviewers.",
+     "Report the failure rate and recommend one fix."
+    ],
+    "tools": "Spreadsheet",
+    "time": "5 to 7 hours",
+    "links": [
+     {
+      "name": "Free federal IT audit manual",
+      "url": "https://www.gao.gov/fiscam/overview"
+     },
+     {
+      "name": "NIST guide to testing controls",
+      "url": "https://csrc.nist.gov/publications/detail/sp/800-53a/rev-5/final"
+     }
+    ],
+    "words": "patch|remediation|vulnerab|exploit|outage|generated code|software|cloud service"
+   }
+  ],
+  "Tech Sales": [
+   {
+    "id": "ts-brief",
+    "title": "Account Research Brief",
+    "why": "Buyers expect sellers to understand their business before the first call.",
+    "build": "A one-page brief on a public company, with three likely problems and a reason to call now.",
+    "steps": [
+     "Choose a public company that buys software.",
+     "Read its latest annual report.",
+     "Find three priorities and one risk it names.",
+     "Write a short opening message without AI, then ask AI to critique it."
+    ],
+    "tools": "Document",
+    "time": "3 to 5 hours",
+    "links": [
+     {
+      "name": "Free company filings",
+      "url": "https://www.sec.gov/search-filings"
+     }
+    ],
+    "words": "acqui|earnings|invest|revenue|predict|budget|spend|cost"
+   },
+   {
+    "id": "ts-security",
+    "title": "Security Pitch for a Non-Technical Buyer",
+    "why": "Security news puts the topic in front of executives who are not technical.",
+    "build": "A two-minute recorded pitch that explains a security risk without fear or jargon.",
+    "steps": [
+     "Pick one recent breach.",
+     "Explain what happened in three plain sentences.",
+     "Connect it to one business cost.",
+     "Record it, watch it and record it again."
+    ],
+    "tools": "Phone camera",
+    "time": "3 to 4 hours",
+    "links": [],
+    "words": "breach|hack|cyber|attack|exploit|encryption"
+   },
+   {
+    "id": "ts-discovery",
+    "title": "Discovery Call Practice",
+    "why": "AI can write emails, but live conversations still set sellers apart.",
+    "build": "Three recorded practice calls and a scorecard showing how you improved.",
+    "steps": [
+     "Write ten open questions about a buyer's problem.",
+     "Practice with a friend or an AI tool playing the buyer.",
+     "Score yourself on listening and follow-up questions.",
+     "Repeat twice and compare."
+    ],
+    "tools": "Phone or video call",
+    "time": "4 to 6 hours",
+    "links": [],
+    "words": "quota|\\bAE\\b|\\bSDR|win.rate|buyer|sales team|pipeline|inbound"
+   }
+  ],
+  "Sales Operations": [
+   {
+    "id": "so-clean",
+    "title": "CRM Cleanup Kit",
+    "why": "Messy customer data is slowing down AI projects in sales teams.",
+    "build": "A cleanup of a made-up customer list, with rules that stop the same errors from returning.",
+    "steps": [
+     "Open a free Salesforce practice account.",
+     "Import 200 made-up records with errors.",
+     "Remove duplicates and fix formats.",
+     "Write five rules and show before-and-after error counts."
+    ],
+    "tools": "Free Salesforce account, spreadsheet",
+    "time": "6 to 8 hours",
+    "links": [
+     {
+      "name": "Free Salesforce practice account",
+      "url": "https://developer.salesforce.com/signup"
+     }
+    ],
+    "words": "\\bCRM\\b|data quality|customer|disconnected|salesforce|relationships"
+   },
+   {
+    "id": "so-forecast",
+    "title": "Sales Forecast Model",
+    "why": "Fewer sellers are reaching their targets, so leaders need honest forecasts.",
+    "build": "A spreadsheet forecast with low, likely and high results, plus a one-page dashboard.",
+    "steps": [
+     "Create a made-up pipeline of 200 deals.",
+     "Set a win rate for each stage.",
+     "Build three scenarios.",
+     "Explain which assumption matters most."
+    ],
+    "tools": "Spreadsheet",
+    "time": "6 to 8 hours",
+    "links": [],
+    "words": "quota|pipeline|revenue|forecast|win.rate|coverage"
+   },
+   {
+    "id": "so-guard",
+    "title": "AI Guardrails for the CRM",
+    "why": "AI agents can now edit customer records, so teams need limits.",
+    "build": "A one-page rule sheet covering what AI may read, change or never touch.",
+    "steps": [
+     "List ten common CRM tasks.",
+     "Mark each as allowed, needs approval or not allowed.",
+     "Add a weekly check for AI errors.",
+     "Test your rules on five made-up mistakes."
+    ],
+    "tools": "Document",
+    "time": "3 to 5 hours",
+    "links": [
+     {
+      "name": "OWASP AI risk list",
+      "url": "https://genai.owasp.org/llm-top-10/"
+     }
+    ],
+    "words": "agentic|AI agent|automat|\\bAI\\b.*(sales|revenue|customer)|guardrail",
+    "signal": "ai"
+   }
+  ],
+  "Sales Engineering": [
+   {
+    "id": "se-demo",
+    "title": "Live Integration Demo",
+    "why": "Customers want to see tools work together, not slides.",
+    "build": "A five-minute demo connecting two free tools, with a backup plan if it breaks.",
+    "steps": [
+     "Pick two free tools with public APIs.",
+     "Connect them and handle one error on purpose.",
+     "Write a script for a non-technical audience.",
+     "Record it and share the steps."
+    ],
+    "tools": "Free API tools, basic Python or no-code",
+    "time": "8 to 12 hours",
+    "links": [],
+    "words": "platform|integrat|\\bAPI\\b|cloud|acqui|software"
+   },
+   {
+    "id": "se-security",
+    "title": "Security Questions Answer Pack",
+    "why": "Buyers ask harder security questions after every major breach.",
+    "build": "Clear answers to 15 common security questions for a made-up product.",
+    "steps": [
+     "Collect 15 questions buyers often ask.",
+     "Answer each in three sentences or fewer.",
+     "Mark which ones need an expert.",
+     "Have a friend test you out loud."
+    ],
+    "tools": "Document",
+    "time": "4 to 6 hours",
+    "links": [
+     {
+      "name": "NIST Cybersecurity Framework",
+      "url": "https://www.nist.gov/cyberframework"
+     }
+    ],
+    "words": "breach|hack|security|cyber|attack|exploit|encryption|risk"
+   },
+   {
+    "id": "se-pilot",
+    "title": "AI Pilot Customers Can Run",
+    "why": "Many AI projects are dropped because the customer can't maintain them.",
+    "build": "A 30-day pilot plan with goals, costs and a handover guide.",
+    "steps": [
+     "Choose one simple AI use case.",
+     "Set a goal, a budget and an end date.",
+     "Write the handover guide first.",
+     "List three signs the pilot should stop."
+    ],
+    "tools": "Document and spreadsheet",
+    "time": "5 to 7 hours",
+    "links": [],
+    "words": "scaling|cost|pilot|deploy|forward.deployed|\\bAI\\b.*(cost|invest|operations|capabilit)",
+    "signal": "ai"
+   }
+  ]
+ }
+}

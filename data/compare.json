@@ -1,0 +1,260 @@
+{
+ "stats": [
+  {
+   "id": "hiring",
+   "title": "US Hiring Since February 2020",
+   "unit": "change",
+   "reviewed": "differ",
+   "lead": "US Bureau of Labor Statistics",
+   "takeaway": "Job ads are above their pre-pandemic level, but fewer people are starting new jobs. A posting is not the same as a hire.",
+   "rows": [
+    {
+     "source": "US Bureau of Labor Statistics",
+     "kind": "Government",
+     "value": -13,
+     "measures": "Hires as a share of all jobs",
+     "date": "October 2026",
+     "url": "https://www.bls.gov/news.release/jolts.nr0.htm",
+     "auto": "bls_hires"
+    },
+    {
+     "source": "Indeed Hiring Lab",
+     "kind": "Company Data",
+     "value": 7,
+     "measures": "Job postings, all fields",
+     "date": "December 4, 2026",
+     "url": "https://github.com/hiring-lab/job_postings_tracker",
+     "auto": "indeed_all"
+    },
+    {
+     "source": "LinkedIn Member Data",
+     "kind": "Company Data",
+     "value": -23,
+     "measures": "Members who added a new employer",
+     "date": "November 2026",
+     "url": "https://pulse.linkedin.com/research-and-trends/workforce-reports/linkedin-workforce-report-december-2026"
+    }
+   ]
+  },
+  {
+   "id": "ai",
+   "title": "Growth in AI Demand Over One Year",
+   "unit": "change",
+   "reviewed": "agree",
+   "lead": "Indeed Hiring Lab",
+   "takeaway": "Demand for AI skills is rising quickly by every measure. CompTIA and Dice both draw on Lightcast postings data, so treat them as one voice.",
+   "rows": [
+    {
+     "source": "Indeed Hiring Lab",
+     "kind": "Company Data",
+     "value": 87,
+     "measures": "Share of all postings that mention AI",
+     "date": "November 2026",
+     "url": "https://github.com/hiring-lab/ai-tracker",
+     "auto": "indeed_ai"
+    },
+    {
+     "source": "CompTIA",
+     "kind": "Industry Group",
+     "value": 87,
+     "measures": "Tech postings that ask for AI skills",
+     "date": "November 2026",
+     "url": "https://www.prnewswire.com/news-releases/technology-workforce-grows-outside-the-tech-sector-as-hiring-activity-runs-well-ahead-of-last-year-comptia-analysis-finds-302958075.html"
+    },
+    {
+     "source": "Dice",
+     "kind": "Company Data",
+     "value": 72,
+     "measures": "AI and machine learning postings",
+     "date": "November 2026",
+     "url": "https://www.dice.com/hiring/recruitment/reports/dice-tech-job-report"
+    },
+    {
+     "source": "LinkedIn Member Data",
+     "kind": "Company Data",
+     "value": 70,
+     "measures": "Jobs that require AI literacy. Published January 2026 as yearly growth, but the exact months are not stated, so it is not counted in the label",
+     "date": "Published January 2026",
+     "url": "https://news.linkedin.com/2026/2026-Davos-Press-Release",
+     "context": true
+    }
+   ]
+  },
+  {
+   "id": "software",
+   "title": "Software Job Postings Over One Year",
+   "unit": "change",
+   "reviewed": "differ",
+   "lead": null,
+   "takeaway": "Sources disagree on direction, so don't rely on either number alone. They count different websites and job titles.",
+   "rows": [
+    {
+     "source": "Indeed Hiring Lab",
+     "kind": "Company Data",
+     "value": 23,
+     "measures": "Software development postings on Indeed",
+     "date": "December 4, 2026",
+     "url": "https://github.com/hiring-lab/job_postings_tracker",
+     "auto": "indeed_software"
+    },
+    {
+     "source": "Experis",
+     "kind": "Staffing Firm",
+     "value": -15,
+     "measures": "Software developer postings compared with a year earlier, reported by CIO Dive in its coverage of November 2026 hiring. The exact month is not stated",
+     "date": "",
+     "url": "https://www.ciodive.com/news/november-technology-hiring-AI-comptia/876493/"
+    }
+   ]
+  },
+  {
+   "id": "unemployment",
+   "title": "Tech Unemployment",
+   "unit": "rate",
+   "reviewed": "single",
+   "lead": "US Bureau of Labor Statistics",
+   "takeaway": "CompTIA reports the same number, but it uses this government data. That confirms the figure was reported correctly, not that a second source measured it.",
+   "rows": [
+    {
+     "source": "US Bureau of Labor Statistics",
+     "kind": "Government",
+     "value": 2.9,
+     "measures": "Computer and mathematical occupations",
+     "date": "November 2026",
+     "url": "https://www.bls.gov/web/empsit/cpseea30.htm"
+    },
+    {
+     "source": "CompTIA",
+     "kind": "Industry Group",
+     "value": 2.9,
+     "measures": "Its analysis of the same government data",
+     "date": "November 2026",
+     "url": "https://www.prnewswire.com/news-releases/technology-workforce-grows-outside-the-tech-sector-as-hiring-activity-runs-well-ahead-of-last-year-comptia-analysis-finds-302958075.html",
+     "context": true
+    }
+   ]
+  },
+  {
+   "id": "paycyber",
+   "title": "Cybersecurity Analyst Pay",
+   "unit": "money",
+   "reviewed": "agree",
+   "lead": "US Bureau of Labor Statistics",
+   "takeaway": "Two separate sources land within 4% of each other. Both describe analysts with some experience, so expect less in a first job.",
+   "rows": [
+    {
+     "source": "US Bureau of Labor Statistics",
+     "kind": "Government",
+     "value": 129180,
+     "measures": "Median pay for all information security analysts",
+     "date": "May 2025",
+     "url": "https://www.bls.gov/ooh/computer-and-information-technology/information-security-analysts.htm"
+    },
+    {
+     "source": "Robert Half",
+     "kind": "Staffing Firm",
+     "value": 124750,
+     "measures": "Midpoint starting pay for a cybersecurity analyst",
+     "date": "2027 projection",
+     "url": "https://www.roberthalf.com/us/en/job-details/cybersecurity-analyst"
+    }
+   ]
+  },
+  {
+   "id": "paydata",
+   "title": "Data Scientist Pay",
+   "unit": "money",
+   "reviewed": "differ",
+   "lead": "US Bureau of Labor Statistics",
+   "takeaway": "The staffing firm figure is much higher. It covers new hires and looks ahead to 2027, while the government counts everyone already working. Use the lower number to plan.",
+   "rows": [
+    {
+     "source": "US Bureau of Labor Statistics",
+     "kind": "Government",
+     "value": 120230,
+     "measures": "Median pay for all data scientists",
+     "date": "May 2025",
+     "url": "https://www.bls.gov/OOH/math/data-scientists.htm"
+    },
+    {
+     "source": "Robert Half",
+     "kind": "Staffing Firm",
+     "value": 158750,
+     "measures": "Midpoint starting pay for a data scientist",
+     "date": "2027 projection",
+     "url": "https://www.roberthalf.com/us/en/insights/research/technology-salary-trends"
+    }
+   ]
+  },
+  {
+   "id": "payse",
+   "title": "Sales Engineer Pay",
+   "unit": "money",
+   "reviewed": "differ",
+   "lead": "US Bureau of Labor Statistics",
+   "takeaway": "These sources measure different things. The government figure covers every industry and includes commission. RepVue covers mostly tech and shows base pay only. Government pay at software companies is much higher than the all-industry figure.",
+   "rows": [
+    {
+     "source": "US Bureau of Labor Statistics",
+     "kind": "Government",
+     "value": 124900,
+     "measures": "Median pay, all industries",
+     "date": "May 2025",
+     "url": "https://www.bls.gov/ooh/sales/sales-engineers.htm"
+    },
+    {
+     "source": "RepVue",
+     "kind": "Company Data",
+     "value": 145000,
+     "measures": "Median base pay reported by sellers, before commission",
+     "date": "2026",
+     "url": "https://www.repvue.com/blog/sales-salary-guide"
+    },
+    {
+     "source": "US Bureau of Labor Statistics, Software",
+     "kind": "Government",
+     "value": 153410,
+     "measures": "Median pay at software publishers",
+     "date": "May 2025",
+     "url": "https://www.bls.gov/ooh/sales/sales-engineers.htm",
+     "context": true
+    }
+   ]
+  },
+  {
+   "id": "payops",
+   "title": "Sales Operations Pay",
+   "unit": "money",
+   "reviewed": "differ",
+   "lead": null,
+   "takeaway": "There is no government figure for this job, and both sources rely on pay listed in job ads. For a first analyst role, the lower figure is a safer guide.",
+   "rows": [
+    {
+     "source": "Glozo",
+     "kind": "Company Data",
+     "value": 97090,
+     "measures": "Median posted pay, all levels",
+     "date": "January to June 2026",
+     "url": "https://www.glozo.com/reports/usa-revenue-operations-salary"
+    },
+    {
+     "source": "RevenueOperations.com",
+     "kind": "Company Data",
+     "value": 122945,
+     "measures": "Median posted pay, all levels",
+     "date": "October to December 2026",
+     "url": "https://revenueoperations.com/revops-jobs/salaries"
+    },
+    {
+     "source": "RevenueOperations.com, Analysts",
+     "kind": "Company Data",
+     "value": 89000,
+     "measures": "Median posted pay, analysts and specialists",
+     "date": "October to December 2026",
+     "url": "https://revenueoperations.com/revops-jobs/salaries",
+     "context": true
+    }
+   ]
+  }
+ ]
+}

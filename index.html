@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>TechPath: Tech Jobs, Pay and Skills</title>
+<meta name="claude:search" content="US job market tracker for computer information systems careers: business analysis, data, cybersecurity, tech GRC, IT audit, tech sales, sales operations and sales engineering. People compare posting trends, salaries, pay projections and job growth, filter news by role, see where sources agree or differ, read about AI risks and benefits, explore upcoming roles, follow a college student plan, and pick portfolio projects ranked by the news. Black page with teal and lavender interactive charts.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="TechPath">
+<meta name="format-detection" content="telephone=no">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="manifest" href="manifest.json">
+<meta name="description" content="US job trends, pay and news for business analysis, data, cybersecurity, tech GRC, IT audit and tech sales careers.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23000'/%3E%3Cpath d='M3 9h2v4H3zM7 6h2v7H7zM11 3h2v10h-2z' fill='%2312a594'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Inter;src:url(fonts/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Inter Tight";src:url(fonts/inter-tight.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--bg:#000;--ink:#f2f5f7;--dim:#a3adb5;--line:#2a3035;--fill:#12a594;--soft:#000;--violet:#c4b5fd}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:calc(64px + env(safe-area-inset-top));scroll-behavior:smooth}
+body{color-scheme:dark;margin:0;background:var(--bg);color:var(--ink);font:1rem/1.55 -apple-system,Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:-apple-system,"Inter Tight",Inter,system-ui,sans-serif;font-weight:700;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5.4vw,52px);max-width:19ch}h2{font-size:clamp(26px,3.6vw,36px)}h3{font-size:1.25rem}p{margin:0;max-width:68ch}
+.band+.band,.band~section,.band~footer{border-top:1px solid var(--line)}.band{padding:clamp(32px,5vw,64px) max(5vw,16px)}.in{max-width:1160px;margin:auto}a{color:var(--violet);text-underline-offset:3px}
+.note{color:var(--dim);font-size:0.875rem}.lead{margin-top:10px;color:var(--dim)}
+button{font:500 0.9375rem -apple-system,Inter,system-ui,sans-serif;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:6px;background:none;color:inherit;cursor:pointer}
+button[aria-pressed=true]{background:var(--fill);border-color:var(--fill);color:#00120f;font-weight:600}
+:focus-visible{outline:3px solid var(--violet);outline-offset:2px}.row{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style></head><body>
+<style>
+html{-webkit-text-size-adjust:100%}@supports(font:-apple-system-body){@media(pointer:coarse){html{font:-apple-system-body}}}
+a,button,label,summary{-webkit-tap-highlight-color:transparent;touch-action:manipulation}button:active,.tabs a:active{opacity:.6}
+.band{padding-left:max(5vw,16px,env(safe-area-inset-left));padding-right:max(5vw,16px,env(safe-area-inset-right))}
+.top{position:sticky;top:0;z-index:5;padding:env(safe-area-inset-top) max(5vw,16px,env(safe-area-inset-right)) 0 max(5vw,16px,env(safe-area-inset-left));background:rgba(0,0,0,.82);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+.top nav{max-width:1160px;margin:auto}.tabs{display:none}.fold>summary,.pfold>summary{display:none}summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:44px}summary::-webkit-details-marker{display:none}summary::after{content:"";width:10px;height:10px;border:solid var(--dim);border-width:0 2px 2px 0;transform:rotate(45deg);margin:0 6px 6px}details[open]>summary::after{transform:rotate(225deg);margin-bottom:-6px}
+.hero{padding-top:20px}.figs b{color:var(--violet)}
+.hero~.band{border-top:1px solid var(--line)}nav{display:flex;gap:20px;overflow-x:auto;font-size:0.9375rem}nav a{color:var(--ink);flex:none;padding:10px 0;text-decoration:none;border-bottom:2px solid transparent}@media(hover:hover){nav a:hover{border-color:currentColor}}
+.plot{position:relative}.plot svg{display:block;width:100%;height:320px;touch-action:pan-y}.plot text{font:0.8125rem -apple-system,Inter,system-ui,sans-serif;fill:var(--dim)}
+.grow{font:700 clamp(4rem,14vw,7rem)/1 -apple-system,"Inter Tight",Inter,sans-serif;color:var(--fill);margin:18px 0 14px}.grow+.note{margin-bottom:24px}.cols{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;align-items:end;margin:18px 0 26px;font-variant-numeric:tabular-nums}.cols div{text-align:center}.cols b{font-size:clamp(12.5px,1.9vw,18px)}.cols i{display:block;background:var(--fill);border-radius:4px 4px 0 0;margin-top:6px}.cols span{display:block;border-top:1px solid var(--dim);padding-top:6px;color:var(--dim);font-size:0.875rem}.tip{position:absolute;top:0;pointer-events:none;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:6px 10px;font-size:0.8125rem;line-height:1.4;white-space:nowrap}.tip[hidden],.row[hidden]{display:none}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 28px;margin-top:28px}.figs div{border-top:1px solid var(--line);padding-top:12px}.figs b{display:block;font:700 clamp(26px,4vw,40px)/1.1 -apple-system,"Inter Tight",Inter,sans-serif;font-variant-numeric:tabular-nums}.figs span{font-size:0.875rem;color:var(--dim)}
+@media(max-width:560px){.figs{grid-template-columns:1fr}.figs div{display:grid;grid-template-columns:104px 1fr;gap:12px;align-items:center;padding:10px 0}}
+</style>
+<div class="top"><nav aria-label="Sections"><a href="#home">Overview</a><a href="#airisk">AI Risks</a><a href="#news">News</a><a href="#pay">Salaries</a><a href="#jobs">Job Growth</a><a href="#next">Upcoming Roles</a><a href="#compare">Compare Sources</a><a href="#college">College Students</a><a href="#projects">Projects</a><a href="#skills">Upskilling</a><a href="#ai">Using AI</a><a href="#sources">Sources</a></nav></div>
+<header class="band hero" id="home" data-tab="home"><div class="in">
+<h1 id="head">US Hiring for CIS Careers</h1>
+<p class="lead" id="sub">US job postings on Indeed. A score of 100 matches February 1, 2020, just before the pandemic.</p>
+<div class="row" id="sectors" role="group" aria-label="Job field"></div>
+<div class="plot" id="trend"></div>
+<div class="row" id="ranges" role="group" aria-label="Time range"></div>
+<p class="note">IT Systems, Data &amp; Analytics and Project Management show Indeed job postings as a score. Indeed has no separate category for cybersecurity or tech sales, so those two show how many people work in the field, counted every May by the US government. Cybersecurity counts information security analysts only, so the wider field is larger. Tech Sales covers technical and scientific sales reps, not only software sales. For tech GRC (governance, risk and compliance), IT Systems is the closest match. The government counts IT auditors together with accountants, so IT Audit shows projected growth for that whole group instead of a chart.</p>
+<div class="figs">
+<div><b>2.9%</b><span>US tech unemployment in November 2026, compared with 4% for all workers</span></div>
+<div><b>571,899</b><span>active US tech job postings in November 2026, up 14.6% from a year earlier</span></div>
+<div><b id="aiNow">8.1%</b><span>of US job postings on Indeed mentioned AI<span id="aiWas"></span></span></div>
+</div></div></header>
+
+<style>
+#airisk h3{margin-top:4px}.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 40px;margin-top:20px}.facts article{border-top:1px solid var(--line);padding:16px 0 20px}.facts b{font:700 1.875rem/1.1 -apple-system,"Inter Tight",Inter,sans-serif;font-variant-numeric:tabular-nums;color:#ff9a86}.facts.ok b,.field .ok{color:#2cc9b5}.facts p{margin-top:8px}#airisk .sub{margin-top:42px}
+.live{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px 40px;margin-top:22px}.live ul{list-style:none;margin:8px 0 0;padding:0}.live li{border-top:1px solid var(--line);padding:11px 0}.live a{display:block;color:var(--ink);font-weight:600;line-height:1.35;text-decoration:none}@media(hover:hover){.live a:hover{text-decoration:underline}}
+.field{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px 40px}.field .fig{font:700 2.5rem/1.1 -apple-system,"Inter Tight",Inter,sans-serif;color:#ff9a86}.field p{margin-top:8px}
+</style>
+<section class="band" id="airisk" data-tab="ai"><div class="in"><h2>AI Risks and Updates</h2>
+<p class="lead">The biggest concerns right now are faster cyberattacks, convincing scams and a harder start for young workers. Risks come first, then risks in each field, then the benefits.</p>
+<div class="live"><div><h3>Latest AI Risk Headlines</h3><ul id="airisks"></ul></div><div><h3>Other AI Updates</h3><ul id="aiupdates"></ul></div></div>
+<p class="note" style="margin-top:8px">Headlines are sorted automatically by keywords, so one may occasionally land in the wrong list.</p>
+<h3 class="sub">Risks Everyone Should Know</h3><div class="facts" id="aibad"></div>
+<h3 class="sub">Risks in Your Field</h3><div class="row" id="aifield" role="group" aria-label="Your field"></div><div class="field" id="aicard" aria-live="polite"></div>
+<h3 class="sub">Where AI Is Helping</h3><div class="facts ok" id="aigood"></div>
+<p class="note" id="aistamp"></p></div></section>
+
+<style>
+.news{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:0 36px}
+.news li{border-top:1px solid var(--line);padding:14px 0 18px}.news a{color:var(--ink);display:block;font-weight:600;font-size:1.0625rem;line-height:1.35;text-decoration:none}@media(hover:hover){.news a:hover{text-decoration:underline}}
+</style>
+<section class="band" id="news" data-tab="home"><div class="in"><h2>Latest News</h2>
+<p class="lead">Job market stories appear first, followed by industry news that affects these roles. <span id="stamp"></span></p>
+<div class="row" id="roles" role="group" aria-label="Filter news by role"></div>
+<ul class="news" id="list"></ul><button id="more">Show More</button></div></section>
+
+<style>
+#pay{background:var(--soft)}.rng{position:relative;height:22px;margin-right:4px}.rng i{position:absolute;top:7px;height:8px;border-radius:4px;background:#0c5e55}.rng b{position:absolute;top:1px;width:6px;height:20px;border-radius:3px;background:var(--violet);margin-left:-3px}
+.gap{grid-column:2/-1}.sal{display:grid;grid-template-columns:220px 1fr 210px;gap:4px 24px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}.sal small,.sal span{display:block;color:var(--dim);font-size:0.875rem}.sal strong{font-size:1.25rem;font-variant-numeric:tabular-nums}
+@media(max-width:700px){.sal{grid-template-columns:1fr auto}.sal .rng{grid-column:1/-1;order:3}.sal>div:last-child{text-align:right}.sal>.gap{grid-column:1/-1!important;text-align:left!important}}
+</style>
+<section class="band" id="pay" data-tab="pay"><div class="in"><h2>Salaries and Pay Projections</h2>
+<p class="lead" id="paylead"></p><div class="row" id="paymode" role="group" aria-label="Salary view"></div><div id="payrows"></div>
+<p class="note" id="paynote" style="margin-top:14px"></p>
+<div class="two"><div><h3>Tech Sales Pay Depends on Targets</h3><p class="note">Median US pay reported by sellers, RepVue, 2026</p><div id="ote"></div></div>
+<div><h3>How To Read It</h3><p>Base pay is guaranteed. Target pay adds the commission you earn by reaching your full sales goal, or quota.</p><p style="margin-top:12px">Most account executives miss it: 40.6% hit their quota. For sales engineers, 57.1% do, and more of their pay is guaranteed.</p><p style="margin-top:12px">When comparing offers, ask how many people on the team reached their target last year.</p></div></div></div></section>
+
+<style>
+.bar{display:grid;grid-template-columns:220px 1fr;gap:4px 18px;align-items:center;padding:11px 0;border-top:1px solid var(--line)}
+.bar small{display:block;color:var(--dim);font-size:0.875rem}.track{display:flex;align-items:center;gap:10px}.track i{height:22px;background:var(--fill);border-radius:0 4px 4px 0;flex:none}.track b{font-variant-numeric:tabular-nums;white-space:nowrap}
+@media(max-width:600px){.bar{grid-template-columns:1fr}}
+</style>
+<section class="band" id="jobs" data-tab="jobs"><div class="in"><h2>Data and Security Jobs Are Projected To Grow Fastest</h2>
+<p class="lead">Official US government projections for 2025 to 2035. Not every job title is tracked, so each role shows its closest match.</p>
+<div class="row" id="metrics" role="group" aria-label="Measure"></div><div id="bars"></div>
+<p class="note" style="margin-top:14px">Yearly openings include replacing people who retire or change careers, so they run higher than new jobs alone. Sales operations and tech GRC have no government category of their own. GRC work is closest to information security analysts. IT auditors are counted in accountants and auditors, a group of 1.6 million people who mostly do financial work, so read that row as a rough guide. Job counts here include self-employed people, so they run slightly higher than the chart at the top.</p></div></section>
+
+<style>
+#next,#ai{background:var(--soft)}.li{gap:22px 28px}.li b{font-size:1.625rem}.roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:0 44px;margin-top:22px}.roles article{border-top:1px solid var(--line);padding:18px 0 22px}.roles p{margin-top:8px}.roles .tag{color:var(--violet);font-size:0.875rem;margin:0 0 4px}.roles dl{margin:12px 0 0;display:grid;grid-template-columns:78px 1fr;gap:6px 12px;font-size:0.9375rem}.roles dt{color:var(--dim)}.roles dd{margin:0}
+</style>
+<section class="band" id="next" data-tab="jobs"><div class="in"><h2>Upcoming CIS Roles To Watch</h2>
+<p class="lead">Jobs that are new, growing or still taking shape. Pay is the projected 2027 US midpoint for starting salaries. Midpoints assume some experience, so expect less for a first job.</p>
+<div class="roles" id="up"></div>
+<h3 style="margin-top:36px">What LinkedIn Member Data Adds</h3><p class="lead">Technology roles on LinkedIn&rsquo;s 2026 list of the 25 fastest-growing US jobs, by rank. It counts jobs members started from January 2023 to July 2025, so it shows recent growth, not a forecast.</p>
+<div class="figs li" id="li"></div></div></section>
+
+<style>
+.cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:44px 56px;margin-top:30px}.cmp article>p{margin:8px 0 14px}
+.st{display:inline-block;font-size:0.875rem;font-weight:600;border:1px solid currentColor;border-radius:4px;padding:2px 9px;margin-bottom:10px}.agree{color:#2cc9b5}.differ{color:var(--violet)}.single{color:var(--dim)}.review{color:#ff9a86}
+.src{border-top:1px solid var(--line);padding:11px 0;display:grid;grid-template-columns:1fr auto;gap:2px 16px}.src strong{font-size:1.25rem;font-variant-numeric:tabular-nums;text-align:right}.src small{grid-column:1/-1;color:var(--dim);font-size:0.875rem}.src .ax{grid-column:1/-1;position:relative;height:8px;margin:5px 0}.ax i{position:absolute;top:0;height:8px;background:var(--fill);border-radius:3px}.ax u{position:absolute;top:-3px;width:1px;height:14px;background:var(--dim)}.src em{font-style:normal;color:var(--violet);font-size:0.8125rem;margin-left:6px;white-space:nowrap}.ctx .ax i{background:none;border:1px solid var(--dim)}
+</style>
+<section class="band" id="compare" data-tab="jobs"><div class="in"><h2>How Sources Compare</h2>
+<p class="lead">One number rarely tells the whole story. Each statistic below is checked against others, with a label showing whether they agree. &ldquo;Lead&rdquo; marks the number to trust first.</p>
+<div class="cmp" id="cmp"></div>
+<p class="note" style="margin-top:28px">Changes agree when they point the same way and sit within 25 percentage points. Pay agrees within 10%. Government data leads when it measures the same thing. LinkedIn figures come from its published research and reflect its members, not all US workers. Outlined bars add context but don&rsquo;t count toward the label.</p></div></section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px 44px;margin-top:36px}.steps ul,.rules{padding-left:20px}.steps li{margin:8px 0}.steps li::marker,.rules li::marker{color:var(--fill)}#college .figs{margin:28px 0 0}
+</style>
+<section class="band" id="college" data-tab="learn"><div class="in"><h2>College Students: What To Focus On</h2>
+<p class="lead">Employers expect to hire more new graduates overall, but information systems majors still face a competitive start. Proof of real work helps you stand out.</p>
+<div class="figs"><div><b>14%</b><span>median hiring increase employers project for the Class of 2027</span></div><div><b>$67,000</b><span>median early-career pay for information systems majors, compared with $58,000 for all majors</span></div><div><b>6.0%</b><span>unemployment for recent information systems graduates, compared with 4.2% for all majors (2024 data)</span></div></div>
+<div class="two"><div><h3>AI Skills Employers Want From New Graduates</h3><p class="note">Among employers seeking AI skills, NACE Job Outlook 2027</p><div id="grad"></div></div>
+<div><h3>Five Priorities</h3><ul class="rules"><li><b>Learn the core tools.</b> Excel, SQL, one dashboard tool and basic Python appear across most analyst work.</li><li><b>Get an internship early.</b> Employers turn about 63% of interns into full-time hires on average.</li><li><b>Practice problem-solving, teamwork and clear writing.</b> Employers look for these on resumes.</li><li><b>Use AI with judgment.</b> Be ready to describe when you used it, when you didn&#39;t and how you checked it.</li><li><b>Check the rules before using AI to apply.</b> 47% of employers say using AI in the job search is unacceptable.</li></ul></div></div>
+<div class="steps"><div><h3>First and Second Year</h3><ul><li>Take statistics, databases, networking and business writing.</li><li>Join a cybersecurity, analytics or consulting club.</li><li>Finish one small project with public data.</li></ul></div>
+<div><h3>Third Year</h3><ul><li>Choose a direction: data, business analysis, cybersecurity, tech GRC, IT audit, tech sales, sales operations or sales engineering.</li><li>Apply for summer internships in the fall, since many open early.</li><li>Consider one entry-level certification. <a href="https://learn.microsoft.com/en-us/credentials/certifications/data-analyst-associate/">PL-300</a> suits data and business roles. <a href="https://learn.microsoft.com/en-us/credentials/certifications/security-compliance-and-identity-fundamentals/">SC-900</a> suits security and GRC.</li><li>For IT audit, students can take the <a href="https://www.isaca.org/about-us/newsroom/press-releases/2025/isaca-introduces-the-cisa-associate">CISA exam before they have work experience</a>. ISACA members who pass can apply to use the CISA Associate title.</li></ul></div>
+<div><h3>Final Year</h3><ul><li>Publish two or three projects, each with a one-page summary for a manager.</li><li>Practice explaining your decisions out loud, including your use of AI.</li><li>Apply beyond tech companies. Much of the recent growth in tech jobs is in other industries.</li></ul></div></div>
+<div class="two"><div><h3>Considering Tech Sales?</h3><p class="note">Share of sales job ads at 855 US software companies, ZoomInfo</p><div id="sdr"></div></div>
+<div><h3>What It Means for You</h3><p>The usual entry job, sales development representative, is becoming a smaller part of tech sales hiring. Roles that need technical skill are growing.</p><p style="margin-top:12px">A CIS degree is an advantage here. Learn to run a product demo, explain how systems connect and use a CRM. Sales development is still a way in, but build technical skills alongside it.</p></div></div>
+<p class="note" style="margin-top:20px">The priorities and yearly steps are suggestions based on the sources below. Graduate pay and unemployment are 2024 data, the latest available by major. A newer survey that isn&rsquo;t split by major put unemployment for all recent graduates at 5.2% in the third quarter of 2026.</p></div></section>
+
+<style>
+.proj{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:0 40px}.proj article{border-top:1px solid var(--line);padding:18px 0 22px}.proj article:first-child{grid-column:1/-1}.proj p{margin-top:8px}.proj h3{font-size:1.375rem}.proj h4{font-size:1rem;margin:16px 0 0}.proj ol{margin:8px 0 0;padding-left:22px;max-width:68ch}.proj ol li{margin:6px 0}.proj ol li::marker{color:var(--fill);font-weight:600}.proj .why a{display:inline;font-weight:600}.proj button{margin-top:16px}.fin{display:flex;gap:12px;align-items:center;min-height:44px;margin-top:8px;cursor:pointer}.fin input{width:22px;height:22px;accent-color:var(--fill)}
+</style>
+<section class="band" id="projects" data-tab="learn"><div class="in"><h2>Projects To Build Now</h2>
+<p class="lead">Three projects for each role. The order changes daily as the news changes, so the most relevant project comes first.</p>
+<div class="row" id="prole" role="group" aria-label="Your role"></div><div class="proj" id="plist" aria-live="polite"></div>
+<p class="note" id="pstamp" style="margin-top:16px"></p></div></section>
+
+<style>
+.ways{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin-top:22px}.ways a{display:block;padding:16px;border:1px solid var(--line);border-radius:12px;background:#0f1315;color:var(--ink);text-decoration:none}.ways b{display:block;color:#2cc9b5}.ways span{color:var(--dim)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:40px 56px;margin-top:28px}.two h3{margin-bottom:6px}
+.pair{padding:12px 0;border-top:1px solid var(--line)}.pair:first-of-type{margin-top:14px}.pair .track{margin-top:6px}.pair .track b{font-size:0.9375rem}.pair .track i{height:16px}.pair .alt i{background:none;border:2px solid var(--fill)}
+</style>
+<section class="band" id="skills" data-tab="learn"><div class="in"><h2>Upskilling: What To Learn and How</h2>
+<p class="lead">Start with one of these, then see what other professionals are learning.</p>
+<div class="ways"><a href="#projects"><b>Build a Project</b><span>Pick one of three for your role, ranked by the news.</span></a><a href="#ai"><b>Learn With AI</b><span>Get a practice prompt, a certification and a four-week plan.</span></a><a href="#college"><b>Follow a Student Plan</b><span>See what to do each year of college.</span></a></div>
+<h3 style="margin-top:36px">Workers Want Hands-On Practice, but Few Get It</h3>
+<p class="lead">How IT and security professionals are building skills. Both surveys are international and include US workers. Neither focuses on business analysts or sales roles.</p>
+<div class="two"><div><h3>What Would Help, and Who Has It</h3><p class="note">CompTIA, November 2026</p><div id="want"></div></div>
+<div><h3>AI Skills Professionals Want</h3><p class="note">CompTIA, November 2026</p><div id="aim"></div></div>
+<div><h3>Skills Security Teams Need Most</h3><p class="note">ISC2 Cybersecurity Workforce Study, December 2026</p><div id="need"></div></div>
+<div><h3>How Employers Build Security Skills</h3><p class="note">ISC2 Cybersecurity Workforce Study, December 2026</p><div id="how"></div></div></div>
+<div style="margin-top:40px"><h3>US Job Postings That Mention AI</h3><p class="note">Share of all US postings on Indeed at the end of each month</p><div class="plot" id="aiplot"></div></div></div></section>
+
+<style>
+.plan{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px 48px;margin-top:8px}.plan h3{margin-bottom:6px}
+.prompt{background:#0d1113;border:1px solid var(--line);border-radius:8px;padding:18px;margin-top:28px}.prompt p{margin:8px 0 14px;max-width:80ch}
+.weeks{list-style:none;padding:0;margin:14px 0 0}.weeks label{display:flex;gap:14px;padding:13px 0;border-top:1px solid var(--line);cursor:pointer}.weeks input{width:22px;height:22px;flex:none;accent-color:var(--fill);margin-top:2px}.rules li{margin:8px 0;max-width:68ch}
+</style>
+<section class="band" id="ai" data-tab="ai"><div class="in"><h2>Use AI To Build Skills for Your Role</h2>
+<p class="lead">Choose a role to see a practice project, a prompt to copy and a certification to consider. These are suggestions, not survey results.</p>
+<div class="row" id="who" role="group" aria-label="Your role"></div><div id="advice" aria-live="polite"></div>
+<div class="two"><div><h3>A Four-Week Plan</h3><ul class="weeks" id="weeks"></ul></div>
+<div><h3>Four Habits That Matter</h3><ul class="rules"><li>Try the task yourself first, then ask AI to critique it. You learn little from copying an answer.</li><li>Check every number, query and citation. AI can be confidently wrong.</li><li>Never paste company, customer or security data into a tool your employer hasn't approved. Practice on public or made-up data.</li><li>Keep a short log of what AI got wrong and how you caught it. It makes a strong interview story.</li></ul></div></div></div></section>
+
+<footer class="band" id="sources"><div class="in"><details id="srcbox"><summary><h2>Sources</h2></summary>
+<p class="lead">Statistics come from government agencies, industry groups and the companies that collected the data. Any figure confirmed through another publisher is noted. LinkedIn&rsquo;s published research is included and labeled. Posts, influencer advice and anonymous blogs are not.</p>
+<div class="roles" id="src"></div>
+<p class="note">Sources checked December 30, 2026. Posting trends and headlines refresh from data files. All other figures stay fixed until someone updates them.</p></details>
+<div id="privacy" style="margin-top:36px"><h2>Privacy</h2>
+<p class="lead">This site has no accounts, forms, cookies, ads or trackers.</p>
+<ul class="rules"><li><b>Saved on your device.</b> Your chosen role, finished projects and weekly plan stay in your browser. Clear this site&rsquo;s data to erase them.</li><li><b>Seen by the host.</b> GitHub hosts this site and <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">logs visitors&rsquo; IP addresses for security</a>. Like any website, it also receives basic details such as your browser type and the time of your visit.</li><li><b>Other websites.</b> Links open sites with their own privacy rules. If you paste a prompt into an AI tool, that tool&rsquo;s rules apply.</li></ul></div></div></footer>
+
+<style>
+@media(max-width:899px){
+.off{display:none!important}body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+.top nav{gap:8px;padding:8px 0;scrollbar-width:none}.top nav::-webkit-scrollbar,.row::-webkit-scrollbar{display:none}.top nav a{min-height:36px;padding:7px 14px;border:0;border-radius:99px;background:#15191c;font-size:.9375rem}.top nav a[aria-current]{background:#2a3136;font-weight:600}
+.tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:0;overflow:visible;position:fixed;inset:auto 0 0;z-index:6;padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);background:rgba(10,12,13,.88);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border-top:1px solid var(--line)}
+.tabs a{display:grid;justify-items:center;align-content:center;gap:2px;height:60px;padding:0;border:0;color:var(--dim);font-size:12px;text-decoration:none}.tabs a[aria-current]{color:#2cc9b5;font-weight:600}.tabs svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.row{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(-1*max(5vw,16px));padding-inline:max(5vw,16px);scroll-padding-inline:max(5vw,16px);-webkit-overflow-scrolling:touch}.row button{flex:none;border-radius:99px;padding:8px 16px}
+.band{padding-block:28px}.hero{padding-top:14px}#more{width:100%;border-radius:12px}
+.facts,.roles,.cmp,.proj{gap:12px}.facts article,.roles article,.cmp article,.proj article,.field>div,.steps>div{background:#0f1315;border:0;border-radius:16px;padding:16px}.steps{gap:12px}.field{gap:12px}.roles .tag{font-size:.875rem}
+.fold>summary,.pfold>summary{display:flex;color:#2cc9b5;font-weight:600;margin-top:6px}.fold dl{margin-top:4px}html{scroll-behavior:auto}.prompt{border-radius:16px}.prompt button,.proj button{width:100%;border-radius:12px}
+}
+</style>
+<nav class="tabs" aria-label="Main"><a href="#home" data-go="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7M5 10v10h5v-6h4v6h5V10"/></svg>Home</a><a href="#airisk" data-go="ai"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2.5 20h19zM12 10v4M12 17v.5"/></svg>AI</a><a href="#jobs" data-go="jobs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V11M10 20V4M16 20v-7M21 20H3"/></svg>Jobs</a><a href="#pay" data-go="pay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M16.5 7.5C15.500 6 14 5.500 12 5.500c-2.500 0-4.500 1.200-4.500 3.200 0 4.300 9.200 2.300 9.200 6.600 0 2-2 3.200-4.700 3.200-2.200 0-4-.7-5-2.300"/></svg>Pay</a><a href="#college" data-go="learn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5zM6 11.500V17c3.500 2.500 8.500 2.500 12 0v-5.500M22 9v6"/></svg>Learn</a></nav>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const day=(s,o)=>new Date(s+'T12:00').toLocaleDateString('en-US',o||{month:'short',day:'numeric',year:'numeric'});
+const chips=(id,opts,cur,fn)=>{const box=$(id);box.innerHTML=opts.map(o=>`<button aria-pressed="${o===cur}">${esc(o)}</button>`).join('');
+ [...box.children].forEach((b,i)=>b.onclick=()=>{[...box.children].forEach(x=>x.setAttribute('aria-pressed',x===b));if(box.scrollWidth>box.clientWidth)box.scrollTo({left:b.offsetLeft-box.clientWidth/2+b.offsetWidth/2,behavior:'smooth'});fn(opts[i])})};
+
+// line chart: series=[{name,vals,main}]
+const line=(el,dates,series,fmt,zero)=>{
+ el.innerHTML='<svg role="img"></svg><div class="tip" hidden></div>';const svg=el.firstChild,tip=el.lastChild,W=el.clientWidth||600,H=320,L=38,R=12,T=26,B=28;
+ const all=series.flatMap(s=>s.vals),step=Math.max(...all)>20?50:2,lo=zero?0:Math.floor(Math.min(...all)/step)*step,hi=Math.ceil(Math.max(...all)/step)*step;
+ const x=i=>L+i*(W-L-R)/(dates.length-1),y=v=>T+(hi-v)*(H-T-B)/(hi-lo||1);let s='';
+ for(let v=lo;v<=hi;v+=step)s+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end">${fmt(v)}</text>`;
+ const n=W<500?3:6;for(let k=0;k<n;k++){const i=Math.round(k*(dates.length-1)/(n-1));s+=`<text x="${x(i)}" y="${H-6}" text-anchor="${k?k===n-1?'end':'middle':'start'}">${day(dates[i],{month:'short',year:'numeric'})}</text>`}
+ for(const p of series)s+=`<path d="M${p.vals.map((v,i)=>x(i).toFixed(1)+' '+y(v).toFixed(1)).join('L')}" fill="none" stroke="${p.main?'var(--fill)':'var(--dim)'}" stroke-width="${p.main?3:2}" ${p.main?'':'stroke-dasharray="5 4"'} stroke-linejoin="round"/>`;
+ if(series.length>1){let q=L;for(const p of series){s+=`<line x1="${q}" x2="${q+22}" y1="9" y2="9" stroke="${p.main?'var(--fill)':'var(--dim)'}" stroke-width="3" ${p.main?'':'stroke-dasharray="5 4"'}/><text x="${q+28}" y="13">${esc(p.name)}</text>`;q+=46+p.name.length*7.4}}
+ svg.innerHTML=s+'<g></g>';svg.setAttribute('aria-label',series.map(p=>`${p.name}: ${fmt(p.vals[0])} on ${day(dates[0])}, ${fmt(p.vals.at(-1))} on ${day(dates.at(-1))}`).join('. '));
+ const g=svg.lastChild,move=e=>{const r=svg.getBoundingClientRect(),i=Math.max(0,Math.min(dates.length-1,Math.round((e.clientX-r.left-L)/(W-L-R)*(dates.length-1))));
+  g.innerHTML=`<line x1="${x(i)}" x2="${x(i)}" y1="${T}" y2="${H-B}" stroke="var(--dim)"/>`+series.map(p=>`<circle cx="${x(i)}" cy="${y(p.vals[i])}" r="5" fill="${p.main?'var(--fill)':'var(--dim)'}"/>`).join('');
+  tip.hidden=false;tip.innerHTML=`<b>${day(dates[i])}</b><br>`+series.map(p=>`${esc(p.name)}: ${fmt(p.vals[i])}`).join('<br>');
+  tip.style.left=Math.max(0,Math.min(W-tip.offsetWidth,x(i)-tip.offsetWidth/2))+'px'};
+ svg.onpointermove=svg.onpointerdown=move;svg.onpointerleave=e=>{if(e.pointerType!=='touch')hide()};const hide=()=>{tip.hidden=true;g.innerHTML=''};addEventListener('scroll',hide,{passive:true})};
+
+const ROLES=['Business Analyst','Data','Cybersecurity','Tech GRC','IT Audit','Tech Sales','Sales Operations','Sales Engineering'],inOrder=o=>Object.keys(o).sort((a,b)=>(ROLES.indexOf(a)+99)%99-(ROLES.indexOf(b)+99)%99);
+const redraw=[],small=matchMedia('(max-width:899px)'),folds=()=>document.querySelectorAll('.fold').forEach(d=>d.open=!small.matches);small.addEventListener('change',()=>{folds();$('srcbox').open=!small.matches});
+const start=([m,H,O])=>{const IA=O.rows.find(r=>r.role==='IT Audit');const S=m.sectors,held=['Cybersecurity','Tech Sales'],names=[...held,...(IA?['IT Audit']:[]),...['IT Systems','Data & Analytics','Project Management'].filter(k=>S[k])];let cur=names[0],rng='All';
+ const yr=k=>{const v=S[k];return Math.round((v.at(-1)/v.at(-53)-1)*100)},say=n=>n>0?`up ${n}%`:n<0?`down ${-n}%`:'flat';
+ const label=k=>k==='IT Systems'?'IT Systems':k==='Data & Analytics'?'Data':k.replace('&','and');
+ const go=()=>{const jobs=held.includes(cur);$('ranges').hidden=jobs||cur==='IT Audit';
+  if(cur==='IT Audit'){$('head').textContent=`Accounting and Audit Jobs Are Projected To ${IA.growth<0?'Shrink':'Grow'} ${Math.abs(IA.growth)}% by 2035`;
+   $('sub').textContent='This is the US government projection for all accountants and auditors, the group that includes IT auditors. It has no separate figure for IT audit.';
+   $('trend').innerHTML=`<h3>Projected Job Growth, 2025 to 2035</h3><p class="grow">${IA.growth>0?'+':''}${IA.growth}%</p><p class="note"><a href="${esc(IA.url)}">US Bureau of Labor Statistics</a>. Mostly financial roles, so treat it as a rough guide for IT audit.</p>`;return}
+  if(jobs){const v=H[cur],f=n=>n.toLocaleString('en-US'),pc=a=>Math.round((a.at(-1)/a[0]-1)*100),d=s=>day(s,{month:'long',year:'numeric'}),mx=Math.max(...v);
+  {const g=Math.round((v.at(-1)/v.at(-2)-1)*100),y=H.dates.map(s=>s.slice(0,4));$('head').textContent=`${cur} Jobs ${g>0?`Rose ${g}%`:g<0?`Fell ${-g}%`:'Held Steady'} From ${y.at(-2)} to ${y.at(-1)}`}
+  $('sub').textContent=`About ${f(Math.round(v.at(-1)/1000)*1000)} people in the US worked in ${cur==='Tech Sales'?'technical and scientific sales':'cybersecurity as information security analysts'} in ${d(H.dates.at(-1))}. That is ${say(pc(v))} since ${d(H.dates[0])}, while all US jobs are ${say(pc(H.all))}.`;
+  $('trend').innerHTML=`<h3>Number of People Employed</h3><div class="cols" role="img" aria-label="${v.map((n,i)=>d(H.dates[i])+': '+f(n)).join(', ')}">${v.map((n,i)=>`<div><b>${f(n)}</b><i style="height:${n/mx*210}px"></i><span>${H.dates[i].slice(0,4)}</span></div>`).join('')}</div>`;return}
+  {const z=S[cur].at(-1),g=Math.round(z-100);$('sub').textContent=`The chart shows a score, not a number of jobs. 100 is the level of US job postings on Indeed on February 1, 2020. The score of ${Math.round(z)} on ${day(m.dates.at(-1),{month:'long',day:'numeric',year:'numeric'})} means there are ${Math.abs(g)}% ${g<0?'fewer':'more'} postings than in February 2020.`}
+  const n={All:m.dates.length,'3 Years':157,'1 Year':53}[rng],c=a=>a.slice(-n);
+  $('head').textContent=`${label(cur)[0].toUpperCase()+label(cur).slice(1)} Postings Are ${say(yr(cur)).replace(/^./,c=>c.toUpperCase())} in a Year`;
+  line($('trend'),c(m.dates),[{name:cur,vals:c(S[cur]),main:1},{name:'All US Postings',vals:c(m.all)}],v=>Math.round(v))};
+ chips('sectors',names,cur,v=>{cur=v;go()});chips('ranges',['All','3 Years','1 Year'],rng,v=>{rng=v;go()});
+ const A=m.ai,last=A.at(-1),prev=A.at(-13);$('aiNow').textContent=last[1].toFixed(1)+'%';$('aiWas').textContent=` in ${day(last[0],{month:'long',year:'numeric'})}, compared with ${prev[1].toFixed(1)}% a year earlier`;
+ const ai=()=>line($('aiplot'),A.map(a=>a[0]),[{name:'Mention AI',vals:A.map(a=>a[1]),main:1}],v=>(v%1?v.toFixed(1):v)+'%',1);
+ redraw.push(go,ai);go();ai()};
+
+const news=d=>{const tags=['Everything',...ROLES];let t=tags[0],n=8;
+ $('stamp').textContent='Updated '+new Date(d.updated).toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})+'.';
+ const go=()=>{const a=d.items.filter(i=>/^https:\/\//.test(i.url)&&(t===tags[0]||!i.roles.length||i.roles.includes(t)));
+  $('list').innerHTML=a.slice(0,n).map(i=>`<li><a href="${esc(i.url)}" rel="noopener">${esc(i.title)}</a><span class="note">${esc(i.source)}, ${day(i.date,{month:'short',day:'numeric'})}${i.roles.length?' · '+esc(i.roles.join(', ')):' · All Roles'}</span></li>`).join('')||'<li>No recent headlines for this role. Try Everything.</li>';
+  $('more').hidden=a.length<=n};
+ chips('roles',tags,t,v=>{t=v;n=8;go()});$('more').onclick=()=>{n+=12;go()};go()};
+
+const ai=d=>{const cite=c=>`<p class="note"><a href="${esc(c.url)}">${esc(c.source)}</a></p>`,card=c=>`<article><b>${esc(c.fig)}</b><h3>${esc(c.title)}</h3><p>${esc(c.text)}</p>${cite(c)}</article>`;
+ $('aibad').innerHTML=d.risks.map(card).join('');$('aigood').innerHTML=d.benefits.map(card).join('');
+ const go=k=>{const f=d.fields[k];$('aicard').innerHTML=`<div><div class="fig">${esc(f.risk.fig)}</div><h3>${esc(f.risk.title)}</h3><p>${esc(f.risk.text)}</p>${cite(f.risk)}</div><div><h3 class="ok">The Upside</h3><p>${esc(f.good)}</p>${f.goodUrl?cite({url:f.goodUrl,source:f.goodSource}):''}<h3 style="margin-top:20px">What To Do</h3><p>${esc(f.do)}</p></div>`};
+ const K=inOrder(d.fields);chips('aifield',K,K[0],go);go(K[0]);
+ $('aistamp').textContent=`Figures reviewed ${day(d.reviewed,{month:'long',day:'numeric',year:'numeric'})}. Headlines update daily. Forecasts are predictions, not facts.`};
+const aiNews=d=>{const put=(id,k)=>{const a=d.items.filter(i=>i.ai===k&&/^https:\/\//.test(i.url)).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,4);
+ $(id).innerHTML=a.map(i=>`<li><a href="${esc(i.url)}" rel="noopener">${esc(i.title)}</a><span class="note">${esc(i.source)}, ${day(i.date,{month:'short',day:'numeric'})}</span></li>`).join('')||'<li>No recent headlines.</li>'};put('airisks','risk');put('aiupdates','update')};
+
+const projects=([d,k])=>{const roles=inOrder(d.roles),get=(n,f)=>{try{return JSON.parse(localStorage.getItem(n))??f}catch{return f}},put=(n,v)=>{try{localStorage.setItem(n,JSON.stringify(v))}catch{}};
+ let cur=get('cis-role','');if(!roles.includes(cur))cur=roles[0];let fin=get('cis-finished',[]);if(!Array.isArray(fin))fin=[];
+ const go=()=>{const rk=p=>k.ranks[p.id]||{score:0,count:0,because:[]},list=d.roles[cur].map((p,i)=>[p,rk(p),i]).sort((a,b)=>b[1].score-a[1].score||a[2]-b[2]);
+  $('plist').innerHTML=list.map(([p,r],i)=>{const news=r.because.filter(n=>/^https:\/\//.test(n.url)),sig=p.signal&&k.signals[p.signal],hot=i===0&&r.score>0;
+   return `<article><span class="st ${hot?'agree':'single'}">${hot?'Recommended Now':i===0?'Good Place To Start':r.count?'In the News':'Always Useful'}</span><h3>${esc(p.title)}</h3><p>${esc(p.why)}</p>
+   <details class="pfold" ${i===0||!small.matches?'open':''}><summary>${i===0?'Project Plan':'See the Plan'}</summary>
+   ${news.length||sig?`<h4>Why Now</h4>${sig?`<p>${esc(sig)}</p>`:''}${news.map(n=>`<p class="why"><a href="${esc(n.url)}" rel="noopener">${esc(n.title)}</a> <span class="note">${esc(n.source)}, ${day(n.date,{month:'short',day:'numeric'})}</span></p>`).join('')}`:''}
+   <h4>What You Will Make</h4><p>${esc(p.build)}</p><h4>Steps</h4><ol>${p.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>
+   <p class="note">${esc(p.time)}. Tools: ${esc(p.tools)}.</p>${p.links.length?`<p>${p.links.map(l=>`<a href="${esc(l.url)}" rel="noopener">${esc(l.name)}</a>`).join(' &nbsp; ')}</p>`:''}
+   <button data-coach="${esc(p.id)}">Copy AI Coach Prompt</button><label class="fin"><input type="checkbox" data-fin="${esc(p.id)}" ${fin.includes(p.id)?'checked':''}><span>I finished this project</span></label></details></article>`}).join('');
+  $('plist').querySelectorAll('[data-coach]').forEach(b=>b.onclick=async()=>{const p=d.roles[cur].find(x=>x.id===b.dataset.coach),t=`Be my coach for a portfolio project. I am preparing for a ${cur} role. The project is "${p.title}". I need to make: ${p.build} My steps are: ${p.steps.join(' ')} Do not do the work for me. Ask what I have done so far, give me one step at a time, point out mistakes and quiz me at the end as an interviewer would.`;
+   try{await navigator.clipboard.writeText(t);b.textContent='Copied'}catch{const x=document.createElement('p');x.textContent=t;b.after(x);const r=document.createRange();r.selectNodeContents(x);getSelection().removeAllRanges();getSelection().addRange(r);b.textContent='Selected, Ready To Copy'}});
+  $('plist').querySelectorAll('[data-fin]').forEach(c=>c.onchange=()=>{fin=fin.filter(x=>x!==c.dataset.fin);if(c.checked)fin.push(c.dataset.fin);put('cis-finished',fin)})};
+ chips('prole',roles,cur,v=>{cur=v;put('cis-role',v);go()});go();
+ $('pstamp').textContent=`Order last checked ${day(k.updated,{month:'long',day:'numeric',year:'numeric'})}, using headline keywords and public data. Project ideas are suggestions, reviewed ${day(d.reviewed,{month:'long',day:'numeric',year:'numeric'})}. Practice only with your own accounts, public data or made-up data.`};
+
+const jobs=d=>{const M={'Growth by 2035':['growth',v=>v+'%'],'New Jobs by 2035':['added',v=>'+'+v.toLocaleString('en-US')],'Jobs in 2025':['jobs',v=>v.toLocaleString('en-US')],'Openings per Year':['openings',v=>v.toLocaleString('en-US')]};
+ const go=k=>{const [f,fmt]=M[k],r=d.rows.filter(o=>o[f]!=null).sort((a,b)=>b[f]-a[f]),mx=r[0][f];
+  $('bars').innerHTML=r.map(o=>`<div class="bar"><div><b>${esc(o.role)}</b><small><a href="${esc(o.url)}">${esc(o.title)}</a></small></div><div class="track"><i style="width:${o[f]/mx*74}%"></i><b>${fmt(o[f])}</b></div></div>`).join('')};
+ const k=Object.keys(M);chips('metrics',k,k[0],go);go(k[0])};
+
+const money=v=>'$'+v.toLocaleString('en-US'),gap=(a,b,c)=>`<div class="sal"><div><b>${a}</b><small>${b}</small></div><div class="note gap">${c}</div></div>`,pay=d=>{const go=k=>{const now=k==='Pay Today',r=[...(now?d.rows:d.pay2027)].sort((a,b)=>b.pay-a.pay),lo=40000,w=v=>(v-lo)/160000*100;
+ $('paylead').textContent=now?'What people in these jobs earn across the US, from the Bureau of Labor Statistics. The marker shows the median, and the bar runs from the lowest-paid 10% to the highest-paid 10%.':'Projected starting salaries for 2027 from staffing firm Robert Half. The bar runs from limited experience to extensive experience, and the marker shows the midpoint.';
+ $('paynote').textContent=now?'Median pay is for May 2025. The change compares it with May 2024. The IT Audit row covers all accountants and auditors, so 2027 Starting Pay is the better guide for that role. The government does not forecast salaries.':'Robert Half projects tech starting pay to rise 2.1% on average in 2027, and 3.3% for data scientists and business intelligence developers. Job titles differ from the government list, so the two views are not directly comparable. Senior IT auditors have a projected midpoint of $114,750, and IT audit managers $147,250.';
+ $('payrows').innerHTML=r.map(o=>`<div class="sal"><div><b>${esc(o.role)}</b><small><a href="${esc(o.url)}">${esc(o.title)}</a></small></div><div class="rng" role="img" aria-label="${money(o.low)} to ${money(o.high)}"><i style="left:${w(o.low)}%;width:${w(o.high)-w(o.low)}%"></i><b style="left:${w(o.pay)}%"></b></div><div><strong>${money(o.pay)}</strong><span>${money(o.low)} to ${money(o.high)}</span>${now?`<span>Up ${((o.pay/o.pay2024-1)*100).toFixed(1)}% in a year</span>`:''}</div></div>`).join('')+(now?gap('Sales Operations','No government category','See <a href="#compare">How Sources Compare</a> for posted pay.'):gap('Tech GRC','No 2027 projection','IT Auditor is the closest match.')+gap('Tech Sales and Sales Engineering','No 2027 projection','See base and target pay below.'))};
+ const K=['Pay Today','2027 Starting Pay'];chips('paymode',K,K[0],go);go(K[0])};
+const U=[
+['In Demand','Tech GRC Analyst','Checks that systems, vendors and data meet security standards and technology laws.','Robert Half names it among in-demand security roles for 2027.','$94,000 for IT auditors, the closest match','Learn one framework well, such as the NIST Cybersecurity Framework.'],
+['In Demand','AI Security Specialist','Protects AI systems, their data and the tools they can reach.','Robert Half names it among in-demand security roles for 2027.','$148,500 for cybersecurity engineers, the closest match','Build security basics first, then study attacks on AI systems.'],
+['In Demand','Cloud Security Engineer','Secures the cloud services that companies run on.','31% of security professionals say their team needs cloud skills.','$148,500 for cybersecurity engineers, the closest match','Learn networking and one cloud platform.'],
+['In Demand','Forward Deployed Engineer','Works inside a customer\u2019s team to get software or AI running. It blends engineering with client work.','A Gartner analyst expected more than 85% of tech providers to launch these programs by the end of 2026.','No reliable benchmark yet','Build one small app for a real user and practice explaining it.'],
+['Growing Pay','Business Intelligence Developer','Turns company data into dashboards and reports.','Pay is projected to rise 3.3% in 2027, above the 2.1% tech average.','$134,750','Practice SQL, data modeling and Power BI or Tableau.'],
+['Growing Pay','AI and Machine Learning Analyst','Uses AI tools to analyze data and improve decisions.','Pay is projected to rise 2.9% in 2027.','$150,000','Study statistics and Python, then evaluate a simple model.'],
+['Still Taking Shape','Revenue Operations Analyst','Connects the data and tools used by sales, marketing and customer teams.','Job ads list a $120,000 median for revenue operations, compared with $97,090 for sales operations (Glozo).','$117,750 for CRM business analysts, the closest match','Learn Salesforce basics, SQL and spreadsheet forecasting.'],
+['Still Taking Shape','AI Governance Analyst','Sets the rules for how a company uses AI and checks that people follow them.','Only 36% of security professionals say their employer has a formal, enforced approach to AI use.','No reliable benchmark yet','Read the NIST AI Playbook and draft a sample policy.'],
+['Still Taking Shape','AI Agent Assurance Analyst','Tests whether AI agents act safely and as intended.','Hiring managers rank AI agent assurance as the top AI skill for security teams.','No reliable benchmark yet','Practice writing test cases and documenting failures.'],
+['Still Taking Shape','AI Systems Auditor','Checks whether a company\u2019s AI tools are accurate, controlled and used as approved.','77% of internal audit teams in a US survey by advisory firm Sikich now include AI assessments in their audit plans.','$94,000 for IT auditors, the closest match','Learn to test basic IT controls first, then test one AI tool.']];
+$('up').innerHTML=U.map(u=>`<article><p class="tag">${u[0]}</p><h3>${u[1]}</h3><p>${u[2]}</p><details class="fold"><summary>Pay, Evidence and First Step</summary><dl><dt>Evidence</dt><dd>${u[3]}</dd><dt>2027 Pay</dt><dd>${u[4]}</dd><dt>Start With</dt><dd>${u[5]}</dd></dl></details></article>`).join('');folds();
+
+const cmp=d=>{const T={agree:'Sources Agree',differ:'Sources Differ',single:'Single Source',review:'Needs Review'},
+ f={change:v=>(v>0?'+':v<0?'\u2212':'')+Math.abs(v)+'%',rate:v=>v+'%',money:v=>'$'+v.toLocaleString('en-US')};
+ $('cmp').innerHTML=d.stats.map(s=>{const v=s.rows.filter(r=>!r.context).map(r=>r.value),hi=Math.max(...v),lo=Math.min(...v),mx=Math.max(...s.rows.map(r=>Math.abs(r.value)));
+  const now=v.length<2?'single':s.unit==='money'?(hi/lo<=1.1?'agree':'differ'):(lo>0||hi<0)&&hi-lo<=25?'agree':'differ',k=now===s.reviewed?now:'review',neg=s.rows.some(r=>r.value<0);
+  const bar=r=>{const w=Math.abs(r.value)/mx*(neg?50:100);return `<span class="ax"><i style="width:${w}%;left:${neg?(r.value<0?50-w:50):0}%"></i>${neg?'<u style="left:50%"></u>':''}</span>`};
+  return `<article><span class="st ${k}">${T[k]}</span><h3>${esc(s.title)}</h3><p>${k==='review'?'New numbers changed how these sources compare. This summary is waiting for a fresh look.':esc(s.takeaway)}</p><details class="fold"><summary>See the Numbers</summary>${s.rows.map(r=>`<div class="src ${r.context?'ctx':''}"><span><a href="${esc(r.url)}">${esc(r.source)}</a>${r.source===s.lead&&k!=='review'?'<em>Lead</em>':''}</span><strong>${f[s.unit](r.value)}</strong>${bar(r)}<small>${esc(r.measures)}${r.measures.includes(r.date)?'':'. '+esc(r.date)}</small></div>`).join('')}</details></article>`}).join('');folds()};
+const LI=[[1,'AI Engineers'],[2,'AI Consultants and Strategists'],[4,'Data Annotators'],[5,'AI and Machine Learning Researchers'],[17,'Data Center Technicians'],[20,'Quantitative Researchers and Analysts']];
+$('li').innerHTML=LI.map(l=>`<div><b>No. ${l[0]}</b><span>${l[1]}</span></div>`).join('');
+
+const bars=(id,rows)=>$(id).innerHTML=rows.map(r=>`<div class="pair">${r[0]}${r.slice(1).map(([v,l,alt])=>`<div class="track ${alt?'alt':''}"><i style="width:${v*.8}%"></i><b>${v}%${l?' '+l:''}</b></div>`).join('')}</div>`).join('');
+$('ote').innerHTML=[['Account Executive, Base',100],['Account Executive, Target',200],['Sales Engineer, Base',145],['Sales Engineer, Target',205]].map(([l,v],i)=>`<div class="pair">${l}<div class="track ${i%2?'alt':''}"><i style="width:${v/205*74}%"></i><b>$${v},000</b></div></div>`).join('');
+bars('grad',[['Knowing when to use AI',[79]],['Using AI for data analysis',[70]],['Automating workflows',[67]],['Writing and refining prompts',[67]]]);
+$('sdr').innerHTML=[['Sales Development, 2024',11.2,1],['Sales Development, 2026',7.5],['Technical Sales, 2024',19.5,1],['Technical Sales, 2026',26.5]].map(([l,v,a])=>`<div class="pair">${l}<div class="track ${a?'alt':''}"><i style="width:${v/26.5*78}%"></i><b>${v}%</b></div></div>`).join('');
+bars('want',[['Hands-on projects or labs',[43,'want it'],[13,'have it',1]],['Dedicated time to learn',[39,'want it'],[18,'have it',1]],['Employer-paid training',[40,'want it']],['Advice on certifications',[38,'want it']]]);
+bars('aim',[['Any AI skill',[88]],['Using AI tools effectively',[57]],['AI security and risk, among cybersecurity workers',[68]],['AI security and risk, among data workers',[32]]]);
+bars('need',[['AI and machine learning',[41]],['Cloud security',[31]],['Security operations',[28]],['Zero trust',[27]]]);
+bars('how',[['Training time during work hours',[31]],['Free vendor training',[30]],['Cross-training staff from other teams',[26]]]);
+
+const W={
+'Business Analyst':['Use AI to draft user stories, process maps and test cases, then find what it missed.','Take a public service you use, such as renewing a license. Write the requirements yourself, compare them with an AI draft, and publish both with your corrections.','Act as a skeptical stakeholder for a project to [describe project]. Ask me one question at a time to uncover missing requirements. After ten questions, list the gaps in my answers and the assumptions I never tested.','Microsoft PL-300 is a practical choice if your job uses Power BI. It covers preparing, modeling and presenting data.'],
+'Tech Sales':['Use AI to research a company, prepare questions and rehearse objections. Write the final message yourself so it sounds human.','Pick a software product you know. Research three companies that could use it, then record a two-minute pitch for one of them.','Play a skeptical IT director at a mid-size company. I will pitch you [product]. Raise one realistic objection at a time about cost, security or switching. After six turns, score my answers and tell me which one lost your trust.','Certifications matter less here than practice. Salesforce Trailhead lessons are free and teach the CRM many tech sales teams use.'],
+'Sales Operations':['Use AI to clean CRM data, explain pipeline changes and draft forecast scenarios. Check every formula yourself.','Create a made-up pipeline of 200 deals. Forecast the quarter in a spreadsheet, then build a one-page dashboard a sales leader could use.','I will describe a sales pipeline by stage, deal count, average value and win rate. Quiz me on what could make the forecast wrong, then show me three scenarios and the formula behind each one so I can rebuild them in a spreadsheet: [paste made-up data]','Salesforce Certified Administrator fits teams that use Salesforce. Microsoft PL-300 suits roles that build dashboards.'],
+'Sales Engineering':['Use AI to learn a product\u2019s technical documents faster, draft demo scripts and prepare for hard questions. Test every claim before you say it to a customer.','Choose a free software tool with an API. Build a small demo that connects it to a spreadsheet, then present it in five minutes to someone who isn\u2019t technical.','Act as a customer\u2019s technical team reviewing [product]. Ask me one question at a time about integration, security and scale. Push back when I am vague. At the end, list the questions I should have answered with \u201cI will check and get back to you.\u201d','A cloud fundamentals certification from AWS, Microsoft or Google Cloud is a sensible start. A recorded demo will often say more.'],
+'Data':['Use AI to review SQL, explain unfamiliar code and suggest tests. Keep the choice of metric and the final check yourself.','Download the <a href="https://github.com/hiring-lab/job_postings_tracker">Indeed data behind this page</a>. Answer one question with SQL or Python, and write down each error you found in AI-suggested code.','Be my SQL reviewer. I will paste a query and what it should answer. Do not rewrite it yet. First ask about joins, missing values and duplicates, then give me one hint at a time until I fix it myself: [paste query]','Microsoft PL-300 covers Power BI skills. Pair it with a public project that shows how you think.'],
+'Tech GRC':['Use AI to compare security policies with a framework, draft control tests and summarize evidence. Verify each control reference in the original document.','Write a one-page AI use policy and a risk register for a fictional company, based on the free NIST AI RMF Playbook.','You are an auditor testing a fictional company\u2019s access control policy. Ask me for one piece of evidence at a time, tell me whether it is sufficient and why, and finish with a findings summary: [paste made-up policy]','IAPP AIGP covers AI governance and is open to people in any industry. ISACA AAIA requires a CISA or another approved audit or accounting credential.','https://airc.nist.gov/airmf-resources/playbook','NIST released a draft update in December 2026, so the playbook may change.'],
+'IT Audit':['Use AI to draft test steps, summarize policies and sort through evidence. Check every sample yourself, and never paste real company records into a public AI tool.','Test password and access rules for a fictional company. Write a one-page report with two findings and a fix for each.','Act as an IT audit manager reviewing my work. I will paste a finding about a fictional company. Ask one question at a time about my evidence, the rule that was broken, the cause and the effect. Do not rewrite it. At the end, tell me whether it would hold up and why: [paste made-up finding]','ISACA\u2019s CISA is the best-known IT audit certification. Full certification needs work experience, but students can take the exam early.','https://www.gao.gov/fiscam/overview','It is the federal government\u2019s free IT audit manual, updated in 2026.'],
+'Cybersecurity':['Use AI to explain logs, draft detection rules and rehearse incident response. Also learn how AI systems themselves get attacked.','Set up a small home lab with sample logs. Investigate one alert yourself, then compare your write-up with an AI version and note what it got wrong.','Run a tabletop exercise. I am the on-call analyst at a fictional 300-person company. Reveal one clue at a time, wait for my decision, and score me at the end on containment, evidence and communication.','CompTIA SecAI+ covers securing AI and using it in security work. CompTIA recommends at least two years of hands-on security experience, so start with Security+.']};
+const show=k=>{const [use,proj,pr,cert,url,extra]=W[k];$('advice').innerHTML=`<div class="plan"><div><h3>Where AI Helps</h3><p>${use}</p></div><div><h3>Practice Project</h3><p>${proj}</p>${url?`<p class="note" style="margin-top:6px"><a href="${url}">${k==='IT Audit'?'Open the audit manual':'Open the playbook'}</a>. ${extra}</p>`:''}</div><div><h3>Certification To Consider</h3><p>${cert}</p></div></div><div class="prompt"><h3>Prompt To Copy</h3><p id="ptext">${pr}</p><button id="copy">Copy Prompt</button></div>`;
+ $('copy').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText($('ptext').textContent);b.textContent='Copied'}catch{const r=document.createRange();r.selectNodeContents($('ptext'));getSelection().removeAllRanges();getSelection().addRange(r);b.textContent='Selected, Ready To Copy'}}};
+chips('who',inOrder(W),'Business Analyst',show);show('Business Analyst');
+
+const T=['<b>Week 1.</b> Read ten job ads for your role. Ask AI to group the skills they repeat, then check its count yourself.','<b>Week 2.</b> Pick the skill you are weakest in. Study 30 minutes a day, with AI quizzing you instead of lecturing.','<b>Week 3.</b> Build the practice project above. Do the first draft without AI.','<b>Week 4.</b> Publish it with a short note on how you used AI and what you corrected. Add it to your resume.'];
+let done=[];try{const p=JSON.parse(localStorage.getItem('plan'));if(Array.isArray(p))done=p}catch{}
+$('weeks').innerHTML=T.map((t,i)=>`<li><label><input type="checkbox" id="w${i}" ${done.includes(i)?'checked':''}><span>${t}</span></label></li>`).join('');
+$('weeks').onchange=()=>{try{localStorage.setItem('plan',JSON.stringify(T.map((_,i)=>i).filter(i=>$('w'+i).checked)))}catch{}};
+
+const Q=[
+['Government','US Bureau of Labor Statistics','https://www.bls.gov/ooh/','Jobs, projections and current pay.','National figures. Some roles use the closest matching occupation.'],
+['Government','BLS Occupational Employment Survey','https://www.bls.gov/news.release/ocwage.htm','Cybersecurity and tech sales job counts, May 2020 to May 2025.','Each year combines three years of surveys, so small yearly changes are rough.'],
+['Government','Federal Reserve Bank of New York','https://www.newyorkfed.org/research/college-labor-market','Graduate pay and unemployment by major.','Released February 2026, using 2024 data.'],
+['Government','National Institute of Standards and Technology','https://www.nist.gov/itl/ai-risk-management-framework','AI risk guidance.','Comments on a draft update close February 8, 2027.'],
+['Government','CISA Known Exploited Vulnerabilities','https://www.cisa.gov/known-exploited-vulnerabilities-catalog','Count of recently exploited software flaws.','Used daily to help explain why a project matters now.'],
+['Nonprofit','National Association of Colleges and Employers','https://www.naceweb.org/research/reports/job-outlook/2027/','Class of 2027 hiring and skills.','311 employers. The AI skill percentages were reported by <a href="https://www.fastcompany.com/91658521/the-ai-skill-that-employers-want-the-most-might-surprise-you">Fast Company</a>.'],
+['Nonprofit','ISC2 Cybersecurity Workforce Study','https://www.isc2.org/Insights/2026/12/2026-ISC2-Cybersecurity-Workforce-Study','Security skills and AI policies.','17,332 people, 35% in the US. ISC2 sells certifications.'],
+['Research','AI Risk Research','https://hai.stanford.edu/ai-index/2026-ai-index-report','AI risks and benefits.','Stanford, Yale, the St. Louis Fed, the FBI, IBM, Challenger, dbt Labs, Salesforce and Gartner. Each figure links to its source. IBM, dbt Labs and Salesforce sell related products. The US cyber alert is <a href="https://www.globalpolicywatch.com/2026/12/cisa-and-fbi-issue-alerts-on-malicious-use-of-agentic-ai-frameworks/">summarized here</a>.'],
+['Government','GAO and PCAOB','https://www.gao.gov/fiscam/overview','Federal IT audit manual and <a href="https://pcaobus.org/oversight/standards/staff-guidance">AI guidance for auditors</a>.','GAO is the government\u2019s auditor. The PCAOB oversees audits of public companies.'],
+['Nonprofit','Internal Audit Foundation','https://www.theiia.org/en/content/communications/press-releases/2026/new-survey-from-the-iia-and-auditboard-report-reveals-growing-awareness-of-ai-enabled-fraud-varying-perception-of-audit-preparedness/','How ready audit teams are for AI fraud.','373 senior audit leaders in North America. Produced with AuditBoard, which sells audit software.'],
+['Industry','Sikich Internal Audit Survey','https://www.cpapracticeadvisor.com/2026/11/02/ai-use-has-reached-90-in-internal-audit-is-assurance-keeping-up/193012/','Share of US audit teams that review AI.','Sikich sells audit services. The article does not give the number of people surveyed.'],
+['Industry','CompTIA','https://www.comptia.org/en/blog/it-professionals-are-generally-satisfied-and-focused-on-whats-next/','Skills survey and <a href="https://www.prnewswire.com/news-releases/technology-workforce-grows-outside-the-tech-sector-as-hiring-activity-runs-well-ahead-of-last-year-comptia-analysis-finds-302958075.html">tech jobs data</a>.','3,631 people in 12 countries, mostly certification holders. CompTIA sells certifications.'],
+['Industry','Indeed Hiring Lab','https://github.com/hiring-lab/job_postings_tracker','Job postings and <a href="https://github.com/hiring-lab/ai-tracker">AI mentions</a>, used under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.','Covers postings on Indeed only. Sampled weekly and monthly here.'],
+['Industry','Robert Half 2027 Salary Guide','https://www.roberthalf.com/us/en/insights/salary-guide/technology','2027 pay projections and in-demand roles.','A staffing firm. Figures are starting pay, not average pay.'],
+['Industry','LinkedIn Research','https://pulse.linkedin.com/research-and-trends/workforce-reports','Hiring rate, AI literacy growth and fastest-growing roles.','Based on over 252 million US members who write their own profiles. The role ranking was confirmed through <a href="https://www.beckershospitalreview.com/workforce/25-fastest-growing-jobs-in-the-us-linkedin/">Becker\u2019s Hospital Review</a>.'],
+['Industry','Dice and Experis','https://www.dice.com/hiring/recruitment/reports/dice-tech-job-report','Tech posting trends used for comparison.','Dice uses Lightcast postings data. Experis figures were reported by <a href="https://www.ciodive.com/news/november-technology-hiring-AI-comptia/876493/">CIO Dive</a>.'],
+['Industry','RepVue','https://www.repvue.com/blog/sales-salary-guide','Tech sales base pay, target pay and quota results.','Pay is reported by sellers, mostly in tech.'],
+['Industry','Glozo and RevenueOperations.com','https://www.glozo.com/reports/usa-revenue-operations-salary','Sales and revenue operations pay.','Based only on job ads that list pay, so treat the figures as rough guides. <a href="https://revenueoperations.com/revops-jobs/salaries">See the second source</a>.'],
+['Industry','ZoomInfo','https://graph8.com/insights/1000-sdr-applications/','Changes in tech sales job ads.','Published November 2026. Confirmed through graph8, not the original report.'],
+['News','Gartner forecast in CIO Dive','https://www.ciodive.com/news/enterprises-seek-help-deploy-ai-complexity-mounts/826043/','Forward deployed engineer programs.','An analyst\u2019s forecast, not a count.'],
+['News','Cybersecurity Dive, CIO Dive, CFO Dive, HR Dive, CyberScoop and SaaStr','https://www.cybersecuritydive.com/','Headlines.','Established trade publications with named reporters. Some CyberScoop links go to its sister sites. SaaStr is a software industry site that also publishes opinion.']];
+$('src').innerHTML=Q.map(q=>`<article><p class="tag">${q[0]}</p><h3><a href="${q[2]}">${q[1]}</a></h3><p>${q[3]}</p><p class="note">${q[4]}</p></article>`).join('');
+const load=(f,fn,box)=>fetch('data/'+f).then(r=>{if(!r.ok)throw 0;return r.json()}).then(fn).catch(()=>{$(box).textContent='This part could not load. Refresh the page to try again.'});
+let moved=false;for(const e of['touchstart','wheel','keydown'])addEventListener(e,()=>moved=true,{passive:true,once:true});
+Promise.all([load('history.json',H=>fetch('data/occupations.json').then(r=>r.json()).catch(()=>({rows:[]})).then(O=>load('market.json',m=>start([m,H,O]),'trend')),'trend'),load('news.json',d=>{news(d);aiNews(d)},'list'),load('ai.json',ai,'aibad'),load('projects.json',d=>load('project-ranks.json',k=>projects([d,k]),'plist'),'plist'),load('compare.json',cmp,'cmp'),load('occupations.json',d=>{jobs(d);pay(d)},'bars')]).then(()=>{if(location.hash&&!moved)route()});
+
+// phone tabs: each section belongs to one tab, and the address keeps the current section
+const secs=[...document.querySelectorAll('[data-tab]')],seen={};let tab='';
+// a tapped section stays highlighted until the reader scrolls; after that, the highlight follows the page
+let want='';for(const e of['touchmove','wheel','keydown'])addEventListener(e,()=>{want=''},{passive:true});
+const mark=()=>{if(!small.matches)return;let c=want;const edge=(parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)||64)+76;if(!c)for(const s of secs)if(s.dataset.tab===tab&&s.getBoundingClientRect().top<edge)c=s.id;document.querySelectorAll('.top nav a').forEach(a=>a.hash==='#'+c?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))};
+const show2=(t,keep)=>{want='';if(t===tab)return;if(tab)seen[tab]=scrollY;tab=t;secs.forEach(s=>s.classList.toggle('off',s.dataset.tab!==t));
+ document.querySelectorAll('.tabs a').forEach(a=>a.dataset.go===t?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ let n=0;document.querySelectorAll('.top nav a').forEach(a=>{const s=$(a.hash.slice(1)),in_=s.dataset.tab===t;a.classList.toggle('off',!in_);n+=in_});document.querySelector('.top nav').classList.toggle('off',n<2);
+ redraw.forEach(f=>f());if(small.matches&&keep)scrollTo({top:seen[t]||0,behavior:'instant'});mark()};
+const route=(id=location.hash.slice(1))=>{const s=id&&$(id);if(id==='sources'){if(!tab)show2('home');$('srcbox').open=true;$('sources').scrollIntoView({behavior:'instant'});return}
+ const sec=s&&s.closest('[data-tab]');show2(sec?sec.dataset.tab:'home');if(sec)want=sec.id;if(sec)sec===secs.find(x=>x.dataset.tab===tab)&&small.matches?scrollTo({top:0,behavior:'instant'}):sec.scrollIntoView({behavior:'instant'});mark()};
+document.querySelectorAll('.tabs a').forEach(a=>a.onclick=e=>{e.preventDefault();const t=a.dataset.go;if(t===tab){want='';scrollTo({top:0,behavior:'smooth'})}else{show2(t,true);try{history.replaceState(null,'',a.hash)}catch{}}});
+// every other in-page link jumps directly, so it works even where the address can't change
+document.addEventListener('click',e=>{const a=e.target.closest?.('a[href^="#"]');if(!a||e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();moved=true;const id=a.getAttribute('href').slice(1);if(location.hash!=='#'+id)try{history.pushState(null,'','#'+id)}catch{}route(id)});
+$('srcbox').open=!small.matches;addEventListener('hashchange',()=>route());addEventListener('scroll',mark,{passive:true});route();mark();
+let w=innerWidth;addEventListener('resize',()=>{if(innerWidth!==w){w=innerWidth;redraw.forEach(f=>f())}});
+}
+</script></body></html>

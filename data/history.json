@@ -1,0 +1,35 @@
+{
+ "note": "US jobs each May, from the Bureau of Labor Statistics occupational employment survey. Add one value per list each year.",
+ "dates": [
+  "2020-05-01",
+  "2021-05-01",
+  "2022-05-01",
+  "2023-05-01",
+  "2024-05-01",
+  "2025-05-01"
+ ],
+ "all": [
+  139099570,
+  140886310,
+  147886000,
+  151853870,
+  154187380,
+  155495730
+ ],
+ "Cybersecurity": [
+  138000,
+  157220,
+  163690,
+  175350,
+  179430,
+  190650
+ ],
+ "Tech Sales": [
+  288150,
+  266160,
+  290830,
+  311780,
+  293930,
+  284800
+ ]
+}
