@@ -30,7 +30,7 @@ jobs:
           git add data
           git diff --cached --quiet || (git commit -m "Daily data update" && git push) || echo "Could not save the data; publishing anyway"
       - name: Gather the page
-        run: mkdir _site && cp -r index.html manifest.json data fonts icons _site/
+        run: mkdir _site && cp -r index.html app.js manifest.json data fonts icons _site/
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:
