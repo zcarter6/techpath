@@ -4,19 +4,24 @@ const day=(s,o)=>new Date(s+'T12:00').toLocaleDateString('en-US',o||{month:'shor
 const chips=(id,opts,cur,fn)=>{const box=$(id);box.innerHTML=opts.map(o=>`<button aria-pressed="${o===cur}">${esc(o)}</button>`).join('');
  [...box.children].forEach((b,i)=>b.onclick=()=>{[...box.children].forEach(x=>x.setAttribute('aria-pressed',x===b));if(box.scrollWidth>box.clientWidth)box.scrollTo({left:b.offsetLeft-box.clientWidth/2+b.offsetWidth/2,behavior:'smooth'});fn(opts[i])})};
 
-// line chart: series=[{name,vals,main}]
-const line=(el,dates,series,fmt,zero)=>{
- el.innerHTML='<svg role="img"></svg><div class="tip" hidden></div>';const svg=el.firstChild,tip=el.lastChild,W=el.clientWidth||600,H=320,L=38,R=12,T=26,B=28;
- const all=series.flatMap(s=>s.vals),step=Math.max(...all)>20?50:2,lo=zero?0:Math.floor(Math.min(...all)/step)*step,hi=Math.ceil(Math.max(...all)/step)*step;
+// the same explanation box under every main chart
+const info=(id,measures,means,know)=>{$(id).innerHTML=[['What It Measures',measures],['What It Means',means],['Good To Know',know]].filter(x=>x[1]).map(x=>`<p><b>${x[0]}</b>${x[1]}</p>`).join('')};
+
+// line chart: series=[{name,vals,main}], tipf words the pop-up
+const line=(el,dates,series,fmt,zero,tipf=fmt)=>{
+ el.innerHTML='<svg role="img"></svg><div class="tip" hidden></div>';const svg=el.firstChild,tip=el.lastChild,W=el.clientWidth||600,H=320,L=54,R=50,T=26,B=28;
+ const all=series.flatMap(s=>s.vals),span=Math.max(...all)-Math.min(...all),step=span>80?50:span>20?25:2,lo=zero?0:Math.floor(Math.min(...all)/step)*step,hi=Math.ceil(Math.max(...all)/step)*step;
  const x=i=>L+i*(W-L-R)/(dates.length-1),y=v=>T+(hi-v)*(H-T-B)/(hi-lo||1);let s='';
- for(let v=lo;v<=hi;v+=step)s+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end">${fmt(v)}</text>`;
+ for(let v=lo;v<=hi;v+=step)s+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="${v===0&&!zero?'#7d878f':'var(--line)'}"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end">${fmt(v)}</text>`;
  const n=W<500?3:6;for(let k=0;k<n;k++){const i=Math.round(k*(dates.length-1)/(n-1));s+=`<text x="${x(i)}" y="${H-6}" text-anchor="${k?k===n-1?'end':'middle':'start'}">${day(dates[i],{month:'short',year:'numeric'})}</text>`}
  for(const p of series)s+=`<path d="M${p.vals.map((v,i)=>x(i).toFixed(1)+' '+y(v).toFixed(1)).join('L')}" fill="none" stroke="${p.main?'var(--fill)':'var(--dim)'}" stroke-width="${p.main?3:2}" ${p.main?'':'stroke-dasharray="5 4"'} stroke-linejoin="round"/>`;
+ {const e=series.map(p=>({p,v:p.vals.at(-1)})).map(e=>({...e,y:y(e.v)+4})).sort((a,b)=>a.y-b.y);if(e[1]&&e[1].y-e[0].y<16)e[1].y=e[0].y+16;
+  for(const a of e)s+=`<text x="${W-R+6}" y="${a.y}" style="font-weight:700;fill:${a.p.main?'#2cc9b5':'var(--ink)'}">${fmt(a.v)}</text>`}
  if(series.length>1){let q=L;for(const p of series){s+=`<line x1="${q}" x2="${q+22}" y1="9" y2="9" stroke="${p.main?'var(--fill)':'var(--dim)'}" stroke-width="3" ${p.main?'':'stroke-dasharray="5 4"'}/><text x="${q+28}" y="13">${esc(p.name)}</text>`;q+=46+p.name.length*7.4}}
  svg.innerHTML=s+'<g></g>';svg.setAttribute('aria-label',series.map(p=>`${p.name}: ${fmt(p.vals[0])} on ${day(dates[0])}, ${fmt(p.vals.at(-1))} on ${day(dates.at(-1))}`).join('. '));
  const g=svg.lastChild,move=e=>{const r=svg.getBoundingClientRect(),i=Math.max(0,Math.min(dates.length-1,Math.round((e.clientX-r.left-L)/(W-L-R)*(dates.length-1))));
   g.innerHTML=`<line x1="${x(i)}" x2="${x(i)}" y1="${T}" y2="${H-B}" stroke="var(--dim)"/>`+series.map(p=>`<circle cx="${x(i)}" cy="${y(p.vals[i])}" r="5" fill="${p.main?'var(--fill)':'var(--dim)'}"/>`).join('');
-  tip.hidden=false;tip.innerHTML=`<b>${day(dates[i])}</b><br>`+series.map(p=>`${esc(p.name)}: ${fmt(p.vals[i])}`).join('<br>');
+  tip.hidden=false;tip.innerHTML=`<b>${day(dates[i])}</b><br>`+series.map(p=>`${esc(p.name)}: ${tipf(p.vals[i])}`).join('<br>');
   tip.style.left=Math.max(0,Math.min(W-tip.offsetWidth,x(i)-tip.offsetWidth/2))+'px'};
  svg.onpointermove=svg.onpointerdown=move;svg.onpointerleave=e=>{if(e.pointerType!=='touch')hide()};const hide=()=>{tip.hidden=true;g.innerHTML=''};addEventListener('scroll',hide,{passive:true})};
 
@@ -28,17 +33,29 @@ const start=([m,H,O])=>{const IA=O.rows.find(r=>r.role==='IT Audit');const S=m.s
  const go=()=>{const jobs=held.includes(cur);$('ranges').hidden=jobs||cur==='IT Audit';
   if(cur==='IT Audit'){$('head').textContent=`Accounting and Audit Jobs Are Projected To ${IA.growth<0?'Shrink':'Grow'} ${Math.abs(IA.growth)}% by 2035`;
    $('sub').textContent='This is the US government projection for all accountants and auditors, the group that includes IT auditors. It has no separate figure for IT audit.';
+   info('trendx','How much bigger the government expects accounting and auditing jobs to be in 2035 than in 2025. IT auditors are counted in this group.',`For every 100 of these jobs in 2025, about ${100+IA.growth} are expected in 2035.${O.allGrowth?` Across all US jobs, it is about ${100+O.allGrowth}.`:''}`,'The government has no separate count of IT auditors, so there is no chart for them alone.');
    $('trend').innerHTML=`<h3>Projected Job Growth, 2025 to 2035</h3><p class="grow">${IA.growth>0?'+':''}${IA.growth}%</p><p class="note"><a href="${esc(IA.url)}">US Bureau of Labor Statistics</a>. Mostly financial roles, so treat it as a rough guide for IT audit.</p>`;return}
   if(jobs){const v=H[cur],f=n=>n.toLocaleString('en-US'),pc=a=>Math.round((a.at(-1)/a[0]-1)*100),d=s=>day(s,{month:'long',year:'numeric'}),mx=Math.max(...v);
   {const g=Math.round((v.at(-1)/v.at(-2)-1)*100),y=H.dates.map(s=>s.slice(0,4));$('head').textContent=`${cur} Jobs ${g>0?`Rose ${g}%`:g<0?`Fell ${-g}%`:'Held Steady'} From ${y.at(-2)} to ${y.at(-1)}`}
   $('sub').textContent=`About ${f(Math.round(v.at(-1)/1000)*1000)} people in the US worked in ${cur==='Tech Sales'?'technical and scientific sales':'cybersecurity as information security analysts'} in ${d(H.dates.at(-1))}. That is ${say(pc(v))} since ${d(H.dates[0])}, while all US jobs are ${say(pc(H.all))}.`;
-  $('trend').innerHTML=`<h3>Number of People Employed</h3><div class="cols" role="img" aria-label="${v.map((n,i)=>d(H.dates[i])+': '+f(n)).join(', ')}">${v.map((n,i)=>`<div><b>${f(n)}</b><i style="height:${n/mx*210}px"></i><span>${H.dates[i].slice(0,4)}</span></div>`).join('')}</div>`;return}
-  {const z=S[cur].at(-1),g=Math.round(z-100);$('sub').textContent=`The chart shows a score, not a number of jobs. 100 is the level of US job postings on Indeed on February 1, 2020. The score of ${Math.round(z)} on ${day(m.dates.at(-1),{month:'long',day:'numeric',year:'numeric'})} means there are ${Math.abs(g)}% ${g<0?'fewer':'more'} postings than in February 2020.`}
+  {const y0=H.dates[0].slice(0,4),t=cur==='Tech Sales',a=Math.round(v.at(-1)/v[0]*100),b=Math.round(H.all.at(-1)/H.all[0]*100);
+   info('trendx',`How many people in the US work ${t?'as technical and scientific sales representatives':'as information security analysts'}, counted each May by the government. These are filled jobs, not job ads.`,
+    `For every 100 people in this job in ${y0}, there were about ${a} in ${H.dates.at(-1).slice(0,4)}. Across all US jobs, it was about ${b}. ${a-b>4?'This field grew faster than the job market overall.':a-b<-4?'This field grew more slowly than the job market overall.':'This field kept pace with the job market overall.'}`,
+    t?'This group covers more than software sales. Indeed has no separate tech sales category, so this chart uses government counts.':'The wider cybersecurity field is larger, because this counts one job title. Indeed has no separate cybersecurity category, so this chart uses government counts.')}
+  $('trend').innerHTML=`<h3>Number of People Employed in the US, Each May</h3><div class="cols" role="img" aria-label="${v.map((n,i)=>d(H.dates[i])+': '+f(n)).join(', ')}">${v.map((n,i)=>`<div><b>${f(n)}</b><i style="height:${n/mx*210}px"></i><span>${H.dates[i].slice(0,4)}</span></div>`).join('')}</div>`;return}
+  const z=Math.round(S[cur].at(-1)),al=Math.round(m.all.at(-1)),vs=n=>n<100?`${100-n}% below`:n>100?`${n-100}% above`:'the same as',nm=label(cur)[0].toUpperCase()+label(cur).slice(1),asof=day(m.dates.at(-1),{month:'long',day:'numeric',year:'numeric'});
+  $('sub').textContent=`${nm} job ads are ${say(yr(cur))} from a year ago. All US job ads are ${vs(al)} February 2020. Latest data: ${asof}.`;
+  info('trendx',`How many job ads are on Indeed now, compared with February 1, 2020, just before the pandemic. The solid line is ${esc(cur)}. The dashed line is every US job ad on Indeed, in all fields. It counts ads, not jobs or people hired.`,
+   `For every 100 ${nm} job ads in February 2020, there are about ${z} now. For all US jobs, it is about ${al}. ${z-al>4?'By this measure, this field is stronger than the job market overall.':z-al<-4?'By this measure, this field is weaker than the job market overall.':'By this measure, this field is close to the job market overall.'}`,
+   (cur==='IT Systems'?'This is also the closest match for tech GRC (governance, risk and compliance). ':'')+(z<100?'Fewer ads today can still go with strong long-term growth. See <a href="#jobs">Job Growth</a>.':'More ads does not always mean more people are hired.'));
   const n={All:m.dates.length,'3 Years':157,'1 Year':53}[rng],c=a=>a.slice(-n);
-  $('head').textContent=`${label(cur)[0].toUpperCase()+label(cur).slice(1)} Postings Are ${say(yr(cur)).replace(/^./,c=>c.toUpperCase())} in a Year`;
-  line($('trend'),c(m.dates),[{name:cur,vals:c(S[cur]),main:1},{name:'All US Postings',vals:c(m.all)}],v=>Math.round(v))};
+  $('head').textContent=z===100?`${nm} Job Ads Are Back to Their 2020 Level`:`${nm} Job Ads Are ${Math.abs(z-100)}% ${z<100?'Below':'Above'} Their 2020 Level`;
+  const pct=v=>{const r=Math.round(v);return r>0?`+${r}%`:r<0?`\u2212${-r}%`:'0%'},rel=a=>c(a).map(v=>v-100);
+  $('trend').innerHTML='<h3>Job Ads Compared With February 2020</h3><p class="note">0% means the same number of ads as in February 2020.</p><div class="plot"></div>';
+  line($('trend').lastChild,c(m.dates),[{name:cur,vals:rel(S[cur]),main:1},{name:'All US Job Ads',vals:rel(m.all)}],pct,0,v=>{const r=Math.round(v);return r?`${Math.abs(r)}% ${r<0?'fewer':'more'} than Feb 2020`:'same as Feb 2020'})};
  chips('sectors',names,cur,v=>{cur=v;go()});chips('ranges',['All','3 Years','1 Year'],rng,v=>{rng=v;go()});
  const A=m.ai,last=A.at(-1),prev=A.at(-13);$('aiNow').textContent=last[1].toFixed(1)+'%';$('aiWas').textContent=` in ${day(last[0],{month:'long',year:'numeric'})}, compared with ${prev[1].toFixed(1)}% a year earlier`;
+ info('aix','Out of all US job ads on Indeed, the share that mention AI, measured at the end of each month.',`About ${Math.round(last[1])} in every 100 job ads mentioned AI in ${day(last[0],{month:'long',year:'numeric'})}, compared with about ${Math.round(prev[1])} a year earlier.`,'A mention does not always mean the job requires AI skills.');
  const ai=()=>line($('aiplot'),A.map(a=>a[0]),[{name:'Mention AI',vals:A.map(a=>a[1]),main:1}],v=>(v%1?v.toFixed(1):v)+'%',1);
  redraw.push(go,ai);go();ai()};
 
@@ -75,11 +92,21 @@ const projects=([d,k])=>{const roles=inOrder(d.roles),get=(n,f)=>{try{return JSO
 
 const jobs=d=>{const M={'Growth by 2035':['growth',v=>v+'%'],'New Jobs by 2035':['added',v=>'+'+v.toLocaleString('en-US')],'Jobs in 2025':['jobs',v=>v.toLocaleString('en-US')],'Openings per Year':['openings',v=>v.toLocaleString('en-US')]};
  const go=k=>{const [f,fmt]=M[k],r=d.rows.filter(o=>o[f]!=null).sort((a,b)=>b[f]-a[f]),mx=r[0][f];
-  $('bars').innerHTML=r.map(o=>`<div class="bar"><div><b>${esc(o.role)}</b><small><a href="${esc(o.url)}">${esc(o.title)}</a></small></div><div class="track"><i style="width:${o[f]/mx*74}%"></i><b>${fmt(o[f])}</b></div></div>`).join('')};
+  const top=r[0],big=[...d.rows].sort((a,b)=>b.openings-a.openings)[0],n=v=>v.toLocaleString('en-US');
+  info('jobsx',...{growth:['How much bigger each field is expected to be in 2035 than in 2025.',`For every 100 ${esc(top.title.toLowerCase())} in 2025, about ${100+top.growth} are expected in 2035.${d.allGrowth?` Across all US jobs, it is about ${100+d.allGrowth}.`:''}`,'A small field can grow quickly and still have few jobs, so check Openings per Year too.'],
+   added:['How many more jobs are expected to exist in 2035 than in 2025.',`${esc(top.title)} are expected to add the most in this group, about ${n(top.added)} jobs over ten years.`,'This leaves out jobs that open when someone retires or changes careers.'],
+   jobs:['How many jobs existed in each field in 2025.','Bigger fields usually have more places to apply, but that does not make them easier to get into.','These counts include self-employed people.'],
+   openings:['How many jobs are expected to open each year, on average, from 2025 to 2035. It includes replacing people who leave.',`This is the best guide to how many chances there will be to get hired. ${esc(big.title)} have the most, about ${n(big.openings)} a year.`,'It does not show how many people will compete for each opening.']}[f]);
+  if(f==='growth'&&d.allGrowth)r.push({role:'All US Jobs',title:'The average, for comparison',url:'https://www.bls.gov/ooh/',growth:d.allGrowth,ref:1}),r.sort((a,b)=>b[f]-a[f]);
+  $('bars').innerHTML=r.map(o=>`<div class="bar"><div><b>${esc(o.role)}</b><small><a href="${esc(o.url)}">${esc(o.title)}</a></small></div><div class="track ${o.ref?'alt':''}"><i style="width:${o[f]/mx*74}%"></i><b>${fmt(o[f])}</b></div></div>`).join('')};
  const k=Object.keys(M);chips('metrics',k,k[0],go);go(k[0])};
 
 const money=v=>'$'+v.toLocaleString('en-US'),gap=(a,b,c)=>`<div class="sal"><div><b>${a}</b><small>${b}</small></div><div class="note gap">${c}</div></div>`,pay=d=>{const go=k=>{const now=k==='Pay Today',r=[...(now?d.rows:d.pay2027)].sort((a,b)=>b.pay-a.pay),lo=40000,w=v=>(v-lo)/160000*100;
- $('paylead').textContent=now?'What people in these jobs earn across the US, from the Bureau of Labor Statistics. The marker shows the median, and the bar runs from the lowest-paid 10% to the highest-paid 10%.':'Projected starting salaries for 2027 from staffing firm Robert Half. The bar runs from limited experience to extensive experience, and the marker shows the midpoint.';
+ $('paylead').textContent=now?'What people in these jobs earn now across the US, from the Bureau of Labor Statistics.':'What new hires may be offered in 2027, projected by staffing firm Robert Half.';
+ $('paykey').innerHTML=`<span><i></i>${now?'Lower to higher pay. The lowest and highest 10% are left out':'Less experience to more experience'}</span><span><b></b>${now?'Median: half earn more, half earn less':'Midpoint'}</span>`;
+ info('payx',now?'Yearly pay for people already working in these jobs, at every experience level. Every bar uses the same scale, from $40,000 to $200,000.':'Yearly starting pay that employers are expected to offer in 2027. Every bar uses the same scale, from $40,000 to $200,000.',
+  now?`First jobs usually pay closer to the left end of the bar than to the marker.${d.allPay?` For comparison, the median for all US workers was ${money(d.allPay)} in May 2025.`:''}`:'New graduates should look at the left end of the bar. The marker assumes some experience.',
+  now?'Pay varies a lot by city, industry and employer.':'This is a forecast from one company, so treat it as a guide.');
  $('paynote').textContent=now?'Median pay is for May 2025. The change compares it with May 2024. The IT Audit row covers all accountants and auditors, so 2027 Starting Pay is the better guide for that role. The government does not forecast salaries.':'Robert Half projects tech starting pay to rise 2.1% on average in 2027, and 3.3% for data scientists and business intelligence developers. Job titles differ from the government list, so the two views are not directly comparable. Senior IT auditors have a projected midpoint of $114,750, and IT audit managers $147,250.';
  $('payrows').innerHTML=r.map(o=>`<div class="sal"><div><b>${esc(o.role)}</b><small><a href="${esc(o.url)}">${esc(o.title)}</a></small></div><div class="rng" role="img" aria-label="${money(o.low)} to ${money(o.high)}"><i style="left:${w(o.low)}%;width:${w(o.high)-w(o.low)}%"></i><b style="left:${w(o.pay)}%"></b></div><div><strong>${money(o.pay)}</strong><span>${money(o.low)} to ${money(o.high)}</span>${now?`<span>Up ${((o.pay/o.pay2024-1)*100).toFixed(1)}% in a year</span>`:''}</div></div>`).join('')+(now?gap('Sales Operations','No government category','See <a href="#compare">How Sources Compare</a> for posted pay.'):gap('Tech GRC','No 2027 projection','IT Auditor is the closest match.')+gap('Tech Sales and Sales Engineering','No 2027 projection','See base and target pay below.'))};
  const K=['Pay Today','2027 Starting Pay'];chips('paymode',K,K[0],go);go(K[0])};
@@ -101,7 +128,7 @@ const cmp=d=>{const T={agree:'Sources Agree',differ:'Sources Differ',single:'Sin
  $('cmp').innerHTML=d.stats.map(s=>{const v=s.rows.filter(r=>!r.context).map(r=>r.value),hi=Math.max(...v),lo=Math.min(...v),mx=Math.max(...s.rows.map(r=>Math.abs(r.value)));
   const now=v.length<2?'single':s.unit==='money'?(hi/lo<=1.1?'agree':'differ'):(lo>0||hi<0)&&hi-lo<=25?'agree':'differ',k=now===s.reviewed?now:'review',neg=s.rows.some(r=>r.value<0);
   const bar=r=>{const w=Math.abs(r.value)/mx*(neg?50:100);return `<span class="ax"><i style="width:${w}%;left:${neg?(r.value<0?50-w:50):0}%"></i>${neg?'<u style="left:50%"></u>':''}</span>`};
-  return `<article><span class="st ${k}">${T[k]}</span><h3>${esc(s.title)}</h3><p>${k==='review'?'New numbers changed how these sources compare. This summary is waiting for a fresh look.':esc(s.takeaway)}</p><details class="fold"><summary>See the Numbers</summary>${s.rows.map(r=>`<div class="src ${r.context?'ctx':''}"><span><a href="${esc(r.url)}">${esc(r.source)}</a>${r.source===s.lead&&k!=='review'?'<em>Lead</em>':''}</span><strong>${f[s.unit](r.value)}</strong>${bar(r)}<small>${esc(r.measures)}${r.measures.includes(r.date)?'':'. '+esc(r.date)}</small></div>`).join('')}</details></article>`}).join('');folds()};
+  return `<article><span class="st ${k}">${T[k]}</span><h3>${esc(s.title)}</h3><p>${k==='review'?'New numbers changed how these sources compare. This summary is waiting for a fresh look.':esc(s.takeaway)}</p><details class="fold"><summary>See the Numbers</summary>${neg?'<p class="note">Bars left of the line are decreases. Bars right of it are increases.</p>':''}${s.rows.map(r=>`<div class="src ${r.context?'ctx':''}"><span><a href="${esc(r.url)}">${esc(r.source)}</a>${r.source===s.lead&&k!=='review'?'<em>Lead</em>':''}</span><strong>${f[s.unit](r.value)}</strong>${bar(r)}<small>${esc(r.measures)}${r.measures.includes(r.date)?'':'. '+esc(r.date)}</small></div>`).join('')}</details></article>`}).join('');folds()};
 const LI=[[1,'AI Engineers'],[2,'AI Consultants and Strategists'],[4,'Data Annotators'],[5,'AI and Machine Learning Researchers'],[17,'Data Center Technicians'],[20,'Quantitative Researchers and Analysts']];
 $('li').innerHTML=LI.map(l=>`<div><b>No. ${l[0]}</b><span>${l[1]}</span></div>`).join('');
 

@@ -1,5 +1,7 @@
 {
  "source": "US Bureau of Labor Statistics, Occupational Outlook Handbook (jobs 2025, projections 2025-35, pay May 2025)",
+ "allGrowth": 3,
+ "allPay": 50980,
  "rows": [
   {
    "role": "Data",
