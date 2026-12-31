@@ -59,12 +59,14 @@ const start=([m,H,O])=>{const IA=O.rows.find(r=>r.role==='IT Audit');const S=m.s
  const ai=()=>line($('aiplot'),A.map(a=>a[0]),[{name:'Mention AI',vals:A.map(a=>a[1]),main:1}],v=>(v%1?v.toFixed(1):v)+'%',1);
  redraw.push(go,ai);go();ai()};
 
+// the publisher's own short description, shown only when its news feed provides one
+const about=i=>i.summary?`<details class="sum"><summary aria-label="Summary: ${esc(i.title)}">Summary</summary><p>${esc(i.summary)}</p><p class="note">From ${esc(i.source)}</p></details>`:'';
 const news=d=>{const tags=['Everything',...ROLES];let t=tags[0],n=8;
  $('stamp').textContent='Updated '+new Date(d.updated).toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})+'.';
  const go=()=>{const a=d.items.filter(i=>/^https:\/\//.test(i.url)&&(t===tags[0]||!i.roles.length||i.roles.includes(t)));
-  $('list').innerHTML=a.slice(0,n).map(i=>`<li><a href="${esc(i.url)}" rel="noopener">${esc(i.title)}</a><span class="note">${esc(i.source)}, ${day(i.date,{month:'short',day:'numeric'})}${i.roles.length?' · '+esc(i.roles.join(', ')):' · All Roles'}</span></li>`).join('')||'<li>No recent headlines for this role. Try Everything.</li>';
+  $('list').innerHTML=a.slice(0,n).map(i=>`<li><a href="${esc(i.url)}" rel="noopener">${esc(i.title)}</a><span class="note">${esc(i.source)}, ${day(i.date,{month:'short',day:'numeric'})}${i.roles.length?' · '+esc(i.roles.join(', ')):' · All Roles'}</span>${about(i)}</li>`).join('')||'<li>No recent headlines for this role. Try Everything.</li>';
   $('more').hidden=a.length<=n};
- chips('roles',tags,t,v=>{t=v;n=8;go()});$('more').onclick=()=>{n+=12;go()};go()};
+ chips('roles',tags,t,v=>{t=v;n=8;go()});$('more').onclick=()=>{const was=[...$('list').children].map(l=>l.querySelector('.sum')?.open);n+=12;go();was.forEach((o,i)=>{if(o)$('list').children[i].querySelector('.sum').open=true})};go()};
 
 const ai=d=>{const cite=c=>`<p class="note"><a href="${esc(c.url)}">${esc(c.source)}</a></p>`,card=c=>`<article><b>${esc(c.fig)}</b><h3>${esc(c.title)}</h3><p>${esc(c.text)}</p>${cite(c)}</article>`;
  $('aibad').innerHTML=d.risks.map(card).join('');$('aigood').innerHTML=d.benefits.map(card).join('');
@@ -72,7 +74,7 @@ const ai=d=>{const cite=c=>`<p class="note"><a href="${esc(c.url)}">${esc(c.sour
  const K=inOrder(d.fields);chips('aifield',K,K[0],go);go(K[0]);
  $('aistamp').textContent=`Figures reviewed ${day(d.reviewed,{month:'long',day:'numeric',year:'numeric'})}. Headlines update daily. Forecasts are predictions, not facts.`};
 const aiNews=d=>{const put=(id,k)=>{const a=d.items.filter(i=>i.ai===k&&/^https:\/\//.test(i.url)).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,4);
- $(id).innerHTML=a.map(i=>`<li><a href="${esc(i.url)}" rel="noopener">${esc(i.title)}</a><span class="note">${esc(i.source)}, ${day(i.date,{month:'short',day:'numeric'})}</span></li>`).join('')||'<li>No recent headlines.</li>'};put('airisks','risk');put('aiupdates','update')};
+ $(id).innerHTML=a.map(i=>`<li><a href="${esc(i.url)}" rel="noopener">${esc(i.title)}</a><span class="note">${esc(i.source)}, ${day(i.date,{month:'short',day:'numeric'})}</span>${about(i)}</li>`).join('')||'<li>No recent headlines.</li>'};put('airisks','risk');put('aiupdates','update')};
 
 const projects=([d,k])=>{const roles=inOrder(d.roles),get=(n,f)=>{try{return JSON.parse(localStorage.getItem(n))??f}catch{return f}},put=(n,v)=>{try{localStorage.setItem(n,JSON.stringify(v))}catch{}};
  let cur=get('cis-role','');if(!roles.includes(cur))cur=roles[0];let fin=get('cis-finished',[]);if(!Array.isArray(fin))fin=[];

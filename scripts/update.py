@@ -3,6 +3,7 @@ If a source is down, the last good data stays in place."""
 import csv, io, json, re, sys, urllib.request, xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
+from html.parser import HTMLParser
 from pathlib import Path
 
 DATA = Path(__file__).resolve().parent.parent / "data"
@@ -22,6 +23,12 @@ FEEDS = [("Cybersecurity Dive", "https://www.cybersecuritydive.com/feeds/news/")
          ("CyberScoop", "https://cyberscoop.com/feed/"),
          ("SaaStr", "https://www.saastr.com/feed/"),
          ("Indeed Hiring Lab", "https://hiringlab.indeed.com/feed/")]
+
+# Headlines may link only to these sites. Each article is also checked for a paywall or sign-in; see locked().
+# A new news source must be added here too. PCAOB and ISC2 stories are added by the monthly check.
+FREE_SITES = {"cybersecuritydive.com", "ciodive.com", "cfodive.com", "hrdive.com", "cyberscoop.com", "fedscoop.com",
+              "defensescoop.com", "statescoop.com", "edscoop.com", "saastr.com", "hiringlab.indeed.com",
+              "hiringlab.org", "pcaobus.org", "isc2.org"}
 
 # Which headlines belong to which role. Edit the words to tune the list.
 ROLES = {
@@ -120,6 +127,37 @@ def tag(title, source=""):
 def clean(url):
     return url if re.match(r"https://[\w.-]+/", url or "") else None
 
+class Text(HTMLParser):
+    """Keep the words from a feed's description and drop every tag, script and style."""
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.out, self.skip = [], 0
+    def handle_starttag(self, t, attrs):
+        self.skip += t in ("script", "style")
+        self.out.append(" " if t in ("p", "br", "div", "li") else "")
+    def handle_endtag(self, t):
+        if t in ("script", "style") and self.skip:
+            self.skip -= 1
+        self.out.append(" " if t in ("p", "div", "li") else "")
+    def handle_data(self, d):
+        if not self.skip:
+            self.out.append(d)
+
+def summary(raw, title, limit=320):
+    """The publisher's own short description as plain text, or None if there is nothing useful."""
+    p = Text()
+    p.feed(raw or "")
+    p.close()
+    s = " ".join("".join(p.out).split())
+    s = re.sub(r"\s*The post .{1,400}? (?:appeared first on|first appeared on) .*$", "", s)   # WordPress footer
+    s = re.sub(r"\s*(?:\[(?:…|\.\.\.)\]|(?:Continue reading|Read more)\b.{0,200})\s*$", "…", s)
+    if len(s) > limit:
+        cut = s[:limit]
+        end = max(cut.rfind(m) for m in (". ", "? ", "! "))
+        s = cut[:end + 1] if end > limit // 3 else cut.rsplit(" ", 1)[0].rstrip(",;:. ") + "…"
+    same = lambda t: re.sub(r"\W+", "", t.lower())
+    return s if len(s) >= 30 and same(s) != same(title) else None
+
 def feed(name, url):
     out = []
     for it in ET.fromstring(get(url)).iter("item"):
@@ -131,14 +169,55 @@ def feed(name, url):
         except (TypeError, ValueError):                # one bad date should not lose the whole feed
             continue
         if title and link:
-            out.append({"title": title, "url": link, "source": name, "date": date})
+            item = {"title": title, "url": link, "source": name, "date": date}
+            about = summary(it.findtext("description"), title)
+            if about:
+                item["summary"] = about
+            out.append(item)
+    return out
+
+def free_site(url):
+    host = re.match(r"https://(?:www\.)?([\w.-]+)/", url or "")
+    return bool(host) and host[1].lower() in FREE_SITES
+
+def locked(url):
+    """True if the article asks people to pay or sign in, False if not, None if the page could not be checked."""
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (techpath; daily)"})
+        with urllib.request.urlopen(req, timeout=15) as r:
+            if re.search(r"/(?:log-?in|sign-?in|sign-?up|register|subscribe)\b", r.geturl(), re.I):
+                return True
+            page = r.read(3_000_000).decode("utf-8", "replace")
+    except Exception:
+        return None
+    # Publishers use this standard label to tell search engines that an article is behind a paywall.
+    return bool(re.search(r'"isAccessibleForFree"\s*:\s*"?false', page, re.I))
+
+def readable(items):
+    """Drop articles behind a paywall or sign-in. Each is checked once; one that cannot be opened is tried again next time."""
+    out, missed = [], 0
+    for n in items:
+        if not n.get("free"):
+            shut = locked(n["url"])
+            if shut:
+                print("left out, needs payment or sign-in:", n["url"])
+                continue
+            missed += shut is None
+            n = {**n, "free": True} if shut is False else n
+        out.append(n)
+    print(f"article access: {len(out)} kept, {missed} could not be checked")
     return out
 
 def merge(old, new, today):
     cutoff = (today - timedelta(days=45)).isoformat()
     latest = (today + timedelta(days=1)).isoformat()
     seen, items = set(), []
+    known = {n["url"] for n in old if n.get("free")}
     for n in new + old:                                # newest copy of a story wins
+        if not free_site(n["url"]):
+            continue
+        if n["url"] in known:
+            n = {**n, "free": True}
         key = re.sub(r"\W+", "", n["title"].lower())
         if key in seen or not cutoff <= n["date"] <= latest:
             continue
@@ -226,11 +305,11 @@ def main():
     new = []
     for name, url in FEEDS:
         try:
-            got = feed(name, url); new += got; ok += 1; print(f"{name}: {len(got)} headlines")
+            got = feed(name, url); new += got; ok += 1; print(f"{name}: {len(got)} headlines, {sum('summary' in g for g in got)} with a summary")
         except Exception as e:
             print(f"{name}: skipped -", e)
     if new:
-        save("news.json", {"updated": now.isoformat(timespec="minutes"), "items": merge(old, new, now.date())})
+        save("news.json", {"updated": now.isoformat(timespec="minutes"), "items": readable(merge(old, new, now.date()))})
     if ok:
         try:
             rank_projects(json.loads(path.read_text("utf-8"))["items"], now.date()); print("projects: ranked")
