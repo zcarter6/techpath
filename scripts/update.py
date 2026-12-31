@@ -55,7 +55,7 @@ def ai_kind(title):
     return "risk" if re.search(AI_RISK, title, re.I) else "update"
 
 def get(url):
-    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (techpath; daily)"})
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (compatible; daily news reader)"})
     with urllib.request.urlopen(req, timeout=60) as r:
         return r.read()
 
@@ -150,7 +150,7 @@ def summary(raw, title, limit=320):
     p.close()
     s = " ".join("".join(p.out).split())
     s = re.sub(r"\s*The post .{1,400}? (?:appeared first on|first appeared on) .*$", "", s)   # WordPress footer
-    s = re.sub(r"\s*(?:\[(?:…|\.\.\.)\]|(?:Continue reading|Read more)\b.{0,200})\s*$", "…", s)
+    s = re.sub(r"\s*(?:\[(?:…|\.\.\.)\]|(?:\.\.\. )?(?:Continue [Rr]eading|Read [Mm]ore)\b.{0,200})\s*$", "…", s)
     if len(s) > limit:
         cut = s[:limit]
         end = max(cut.rfind(m) for m in (". ", "? ", "! "))
@@ -183,7 +183,7 @@ def free_site(url):
 def locked(url):
     """True if the article asks people to pay or sign in, False if not, None if the page could not be checked."""
     try:
-        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (techpath; daily)"})
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (compatible; daily news reader)"})
         with urllib.request.urlopen(req, timeout=15) as r:
             if re.search(r"/(?:log-?in|sign-?in|sign-?up|register|subscribe)\b", r.geturl(), re.I):
                 return True
