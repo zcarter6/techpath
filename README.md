@@ -12,7 +12,7 @@ Business Analyst, Data, Cybersecurity, Tech GRC, IT Audit, Tech Sales, Sales Ope
 
 - **Job market:** hiring trends, projected growth and upcoming roles
 - **Pay:** current salaries and 2027 projections
-- **News:** recent headlines, sorted by role
+- **News:** recent headlines, sorted by role, plus the 10 biggest stories across tech
 - **AI:** the main risks and benefits for each field
 - **Skills:** portfolio projects, practice prompts and a plan for each year of college
 

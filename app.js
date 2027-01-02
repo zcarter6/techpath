@@ -71,6 +71,10 @@ const news=d=>{const tags=['Everything',...ROLES],sorts=['Top Stories','Most Rec
   $('more').hidden=a.length<=n};
  chips('roles',tags,t,v=>{t=v;n=8;go()});chips('newssort',sorts,by,v=>{by=v;n=8;go()});$('more').onclick=()=>{const was=[...$('list').children].map(l=>l.querySelector('.sum')?.open);n+=12;go();was.forEach((o,i)=>{if(o)$('list').children[i].querySelector('.sum').open=true})};go()};
 
+const bigNews=d=>{$('bigstamp').textContent='Updated '+new Date(d.updated).toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})+'.';
+ const and=a=>a.length>1?a.slice(0,-1).join(', ')+' and '+a.at(-1):a[0];
+ $('biglist').innerHTML=d.items.filter(i=>/^https:\/\//.test(i.url)).slice(0,10).map(i=>`<li><a href="${esc(i.url)}" rel="noopener">${esc(i.title)}</a><span class="note">${esc(i.source)}, ${day(i.date,{month:'short',day:'numeric'})}${i.advance?' · AI Advance':''}${i.also.length?' · Also covered by '+esc(and(i.also)):''}</span>${about(i)}</li>`).join('')||'<li>No big stories right now.</li>'};
+
 const ai=d=>{const cite=c=>`<p class="note"><a href="${esc(c.url)}">${esc(c.source)}</a></p>`,card=c=>`<article><b>${esc(c.fig)}</b><h3>${esc(c.title)}</h3><p>${esc(c.text)}</p>${cite(c)}</article>`;
  $('aibad').innerHTML=d.risks.map(card).join('');$('aigood').innerHTML=d.benefits.map(card).join('');
  const go=k=>{const f=d.fields[k];$('aicard').innerHTML=`<div><div class="fig">${esc(f.risk.fig)}</div><h3>${esc(f.risk.title)}</h3><p>${esc(f.risk.text)}</p>${cite(f.risk)}</div><div><h3 class="ok">The Upside</h3><p>${esc(f.good)}</p>${f.goodUrl?cite({url:f.goodUrl,source:f.goodSource}):''}<h3 style="margin-top:20px">What To Do</h3><p>${esc(f.do)}</p></div>`};
@@ -185,11 +189,12 @@ const Q=[
 ['Industry','Glozo and RevenueOperations.com','https://www.glozo.com/reports/usa-revenue-operations-salary','Sales and revenue operations pay.','Based only on job ads that list pay, so treat the figures as rough guides. <a href="https://revenueoperations.com/revops-jobs/salaries">See the second source</a>.'],
 ['Industry','ZoomInfo','https://graph8.com/insights/1000-sdr-applications/','Changes in tech sales job ads.','Published November 2026. Confirmed through graph8, not the original report.'],
 ['News','Gartner forecast in CIO Dive','https://www.ciodive.com/news/enterprises-seek-help-deploy-ai-complexity-mounts/826043/','Forward deployed engineer programs.','An analyst\u2019s forecast, not a count.'],
-['News','Cybersecurity Dive, CIO Dive, CFO Dive, HR Dive, CyberScoop and SaaStr','https://www.cybersecuritydive.com/','Headlines.','Established trade publications with named reporters. Some CyberScoop links go to its sister sites. SaaStr is a software industry site that also publishes opinion.']];
+['News','Cybersecurity Dive, CIO Dive, CFO Dive, HR Dive, CyberScoop and SaaStr','https://www.cybersecuritydive.com/','Headlines.','Established trade publications with named reporters. Some CyberScoop links go to its sister sites. SaaStr is a software industry site that also publishes opinion.'],
+['News','TechCrunch, Engadget, SiliconANGLE, NBC News and MIT News','https://techcrunch.com/','Biggest Tech News.','General technology coverage, chosen automatically from headlines. MIT News is the university\u2019s own publication and covers its own research.']];
 $('src').innerHTML=Q.map(q=>`<article><p class="tag">${q[0]}</p><h3><a href="${q[2]}">${q[1]}</a></h3><p>${q[3]}</p><p class="note">${q[4]}</p></article>`).join('');
 const load=(f,fn,box)=>fetch('data/'+f).then(r=>{if(!r.ok)throw 0;return r.json()}).then(fn).catch(()=>{$(box).textContent='This part could not load. Refresh the page to try again.'});
 let moved=false;for(const e of['touchstart','wheel','keydown'])addEventListener(e,()=>moved=true,{passive:true,once:true});
-Promise.all([load('history.json',H=>fetch('data/occupations.json').then(r=>r.json()).catch(()=>({rows:[]})).then(O=>load('market.json',m=>start([m,H,O]),'trend')),'trend'),load('news.json',d=>{news(d);aiNews(d)},'list'),load('ai.json',ai,'aibad'),load('projects.json',d=>load('project-ranks.json',k=>projects([d,k]),'plist'),'plist'),load('compare.json',cmp,'cmp'),load('occupations.json',d=>{jobs(d);pay(d)},'bars')]).then(()=>{if(location.hash&&!moved)route()});
+Promise.all([load('history.json',H=>fetch('data/occupations.json').then(r=>r.json()).catch(()=>({rows:[]})).then(O=>load('market.json',m=>start([m,H,O]),'trend')),'trend'),load('news.json',d=>{news(d);aiNews(d)},'list'),load('bignews.json',bigNews,'biglist'),load('ai.json',ai,'aibad'),load('projects.json',d=>load('project-ranks.json',k=>projects([d,k]),'plist'),'plist'),load('compare.json',cmp,'cmp'),load('occupations.json',d=>{jobs(d);pay(d)},'bars')]).then(()=>{if(location.hash&&!moved)route()});
 
 // phone tabs: each section belongs to one tab, and the address keeps the current section
 const secs=[...document.querySelectorAll('[data-tab]')],seen={};let tab='';

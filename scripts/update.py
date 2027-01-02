@@ -234,6 +234,120 @@ def merge(old, new, today):
     items.sort(key=lambda n: (n["score"] - age(n) / 7, n["date"]), reverse=True)
     return items[:40]
 
+# Biggest Tech News: ten large stories from general technology outlets, kept apart from the role headlines.
+BIG_FEEDS = [("TechCrunch", "https://techcrunch.com/feed/"),
+             ("Engadget", "https://www.engadget.com/rss.xml"),
+             ("SiliconANGLE", "https://siliconangle.com/feed/"),
+             ("NBC News", "https://feeds.nbcnews.com/nbcnews/public/tech"),
+             ("MIT News", "https://news.mit.edu/rss/topic/artificial-intelligence2")]
+BIG_SITES = FREE_SITES | {"techcrunch.com", "engadget.com", "siliconangle.com", "nbcnews.com", "news.mit.edu"}
+BIG_MAX, BIG_EACH, BIG_ADVANCES = 10, 4, 3     # stories shown, most from one outlet, AI advances to aim for
+
+BIG_TECH = (r"\bAI\b|artificial intelligence|\b[Tt]ech|[Cc]yber|[Hh]ack|[Dd]ata (?:center|breach)|[Ss]oftware|[Cc]hip(?:s|maker|making)?\b|[Rr]obot|"
+            r"[Qq]uantum|[Ss]atellite|[Cc]rypto|[Aa]lgorithm|[Bb]rowser|\b[Aa]pps?\b|[Ss]ocial media|[Oo]nline|[Ii]nternet|[Ss]martphone|"
+            r"OpenAI|ChatGPT|Anthropic|Claude|Google|Gemini|Meta\b|Microsoft|Apple|iPhone|Amazon|Nvidia|Tesla|SpaceX|Starlink|Grok|TikTok|Snap\b|"
+            r"Samsung|Intel\b|\bAMD\b|Oracle|\bIBM\b|Waymo|YouTube|Instagram|WhatsApp|Reddit|Netflix")
+# A subject and an achievement in the same headline make an AI advance.
+ADVANCE_WHAT = r"\bAI\b|artificial intelligence|\bLLMs?\b|language model|\bmodels?\b|robot|neural|machine.learning|OpenAI|Anthropic|Gemini|\bGrok\b|DeepMind"
+ADVANCE_DID = (r"breakthrough|discover(?:s|ed)?\b|\bproof\b|\bproves?\b|\bmath|solv(?:e|es|ed|ing)\b|outperform|\bbeats?\b|unlock|milestone|\bcures?\b|"
+               r"\b(?:releases?|launch(?:es|ed)?|unveils?|debuts?|introduces?|opens)\b.*\b(?:model|beta|robot|Grok|Gemini|GPT|Claude|Llama)|"
+               r"\b(?:engineers|researchers|scientists)\b.*\buse|helps? (?:researchers|scientists|doctors|robots)|new (?:model|approach|technique|form)|could (?:help|lead)")
+IMPACT = (r"\$[\d.]+ ?(?:B|T|[bt]rillion|billion)\b|\b(?:billion|trillion)|\bsigns?\b|\bbans?\b|\bbanning\b|outlaw|\blaws?\b|Congress|Supreme Court|"
+          r"antitrust|lawsuit|settle|\bFCC\b|\bFTC\b|approv|\bIPO\b|acquir|merger|breach|\bhack|cyberattack|stole|steal|\bemergency\b|recall|outage|shut(?:s|ting)? down")
+# Reviews, shopping, how-to pieces, lists, opinion and year-end roundups are not news events.
+NOT_NEWS = (r"\breview\b|\bvs\.?\s|\bhow to\b|\bhands.on\b|\bdeals?\b (?:on|of the|under)|\bbest\b|\bgifts?\b|^\d+ |^the \d+ |^why |^should |^are |^is |^will |^can |^what |"
+            r"^how |\bQ&A\b|\btop \d+|\bfavorite|\bso far\b|look (?:back|ahead)|roundup|running list|here they are|\bof 2026\b|will be the year|named head|elected to|step down|"
+            r"\bpodcast\b|\bsponsored\b|\?$|\bretard")
+COMMON = set("the and for with from that this into over after about its his her their they says said say new more than will would could amid how why what "
+             "are was were has have had been not but you your who report reportedly reports year years first top big use uses used using made make makes gets get "
+             "2026 2027 be it in on of to at is as an or by if so no up we he she do go off tech chief company companies users user plan back now one two out off near between against".split())
+
+# Two stories about one company are often different events, so these words alone never link them.
+NAMES = set("ai model openai chatgpt anthropic claude google gemini meta microsoft apple amazon nvidia tesla spacex spacexsi grok tiktok snap samsung intel amd oracle ibm trump".split())
+
+def stems(title):
+    low = re.sub(r"(\d) ?(m|b|t)(?:illion|rillion)\b", r"\1\2", title.lower().replace(",", ""))     # "$350 million" is "$350M"
+    words = re.findall(r"[a-z0-9.]+", re.sub(r"[’']s?\b", "", low))
+    words = [re.sub(r"(?:ements?|ing|ed|es|al|e|s)$", "", w.strip(".")) if len(w) > 4 else w.strip(".") for w in words if w not in COMMON]
+    return {w for w in words if len(w) > 1}
+
+def same_story(items):
+    """Group headlines from different outlets that describe one event, by the uncommon words they share."""
+    bags = [stems(n["title"]) for n in items]
+    seen = {}
+    for b in bags:
+        for w in b:
+            seen[w] = seen.get(w, 0) + 1
+    weight = lambda b: sum(1 / seen[w] ** 0.5 for w in b)
+    def match(i, j):
+        days = abs((datetime.fromisoformat(items[i]["date"]) - datetime.fromisoformat(items[j]["date"])).days)
+        both = bags[i] & bags[j]
+        return days <= 3 and len(both - NAMES) >= 2 and weight(both) >= 0.3 * min(weight(bags[i]), weight(bags[j]))
+    groups = []
+    for i in range(len(items)):
+        home = next((g for g in groups if any(match(i, j) for j in g)), None)
+        if home is None:
+            groups.append([i])
+        else:
+            home.append(i)
+    return [[items[i] for i in g] for g in groups]
+
+def biggest(found, old, today):
+    """Pick the ten biggest stories. A story rises when more outlets cover it, when it is an AI advance or has wide
+    impact, and when it is new. Every rule is a word list or a count, so the order can be explained."""
+    age = lambda n: max((today - datetime.fromisoformat(n["date"]).date()).days, 0)
+    latest = (today + timedelta(days=1)).isoformat()
+    pool, urls = [], set()
+    for n in found + old:                              # newest copy of a story wins
+        if n["url"] not in urls and n["date"] <= latest and age(n) <= 14:
+            urls.add(n["url"])
+            pool.append(n)
+    was = {n["url"]: n for n in old}
+    ranked = []
+    for group in same_story(pool):
+        show = [n for n in group if re.match(r"https://(?:www\.)?([\w.-]+)/", n["url"])[1].lower() in BIG_SITES
+                and "/video/" not in n["url"] and not re.search(NOT_NEWS, n["title"], re.I) and re.search(BIG_TECH, n["title"])]
+        if not show:
+            continue
+        own = {re.sub(r"\W+", "", n["title"].lower()): n["source"] for n in group}     # one article run by sister sites counts once
+        outlets = set(own.values()) | {s for n in group for s in was.get(n["url"], {}).get("also", [])}
+        text = " ".join(n["title"] for n in show)
+        advance = any(re.search(ADVANCE_WHAT, n["title"], re.I) and re.search(ADVANCE_DID, n["title"], re.I)
+                      and not re.search(AI_RISK, n["title"], re.I) for n in show)
+        score = 2 * (len(outlets) - 1) + 2 * advance + 1.5 * bool(re.search(IMPACT, text, re.I)) - 0.4 * min(age(n) for n in show)
+        ranked.append((score, max(n["date"] for n in show), advance, outlets, show))
+    ranked.sort(key=lambda r: (r[0], r[1]), reverse=True)
+    out, count, told = [], {}, []
+    def repeat(title):
+        """A follow-up to a story already on the list: same company plus two more shared words."""
+        return any((b := stems(title) & t) & NAMES and len(b - NAMES) >= 2 for t in told)
+    def take(r):
+        if any(repeat(n["title"]) for n in r[4]):
+            return
+        # the outlet shown least so far gets the link, which keeps the list varied
+        for n in sorted(r[4], key=lambda n: count.get(n["source"], 0)):
+            if count.get(n["source"], 0) >= BIG_EACH:
+                continue
+            free = was.get(n["url"], {}).get("free")
+            shut = False if free else locked(n["url"])
+            if shut:
+                print("left out, needs payment or sign-in:", n["url"])
+                continue
+            count[n["source"]] = count.get(n["source"], 0) + 1
+            item = {k: n[k] for k in ("title", "url", "source", "date", "summary") if k in n}
+            item.update(also=sorted(r[3] - {n["source"]}), advance=r[2])
+            if shut is False:
+                item["free"] = True
+            out.append((r[0], r[1], item))
+            told.extend(stems(n["title"]) for n in r[4])
+            return
+    advances = [r for r in ranked if r[2]][:BIG_ADVANCES]
+    for r in advances + [r for r in ranked if r not in advances]:
+        if len(out) < BIG_MAX:
+            take(r)
+    out.sort(key=lambda o: o[:2], reverse=True)
+    return [o[2] for o in out]
+
 KEV = "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.csv"
 
 def signals(today, old):
@@ -310,6 +424,21 @@ def main():
             print(f"{name}: skipped -", e)
     if new:
         save("news.json", {"updated": now.isoformat(timespec="minutes"), "items": readable(merge(old, new, now.date()))})
+    big, path_big = [], DATA / "bignews.json"
+    for name, url in BIG_FEEDS:
+        try:
+            got = feed(name, url); big += got; print(f"{name}: {len(got)} headlines")
+        except Exception as e:
+            print(f"{name}: skipped -", e)
+    if big:
+        try:
+            kept = json.loads(path_big.read_text("utf-8"))["items"] if path_big.exists() else []
+            top = biggest(big + new, kept, now.date())
+            if top:
+                save("bignews.json", {"updated": now.isoformat(timespec="minutes"), "items": top})
+            print(f"biggest tech news: {len(top)} stories")
+        except Exception as e:
+            print("biggest tech news: kept old list -", e)
     if ok:
         try:
             rank_projects(json.loads(path.read_text("utf-8"))["items"], now.date()); print("projects: ranked")
